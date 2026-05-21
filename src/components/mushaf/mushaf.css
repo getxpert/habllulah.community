@@ -476,16 +476,98 @@
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
+    background: #f4f1eb;     /* Soft outer backdrop color */
+}
+
+/* ===== Quranic Page Border Wrapper ===== */
+.mushaf-page-border-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+    margin: 1.2rem;          /* Spacing around the main border frame */
+    background: #fffdf6;     /* Traditional cream page background color */
+    border-radius: 12px;
+    overflow: hidden;        /* Clips inner scrollable content within border radius */
+    box-shadow: 
+        0 8px 30px rgba(0, 0, 0, 0.08),       /* Outer soft elevation shadow */
+        0 0 0 2px var(--gold),                /* Gold border outer ring */
+        inset 0 0 0 2px var(--gold);          /* Gold border inner ring */
+    
+    /* Double gold/green premium border frame */
+    border: 4px solid var(--green-dark);
+    transition: box-shadow 0.3s ease;
+}
+
+.mushaf-page-border-wrapper:hover {
+    box-shadow: 
+        0 12px 40px rgba(1, 116, 45, 0.12),   /* Glowing emerald elevation on hover */
+        0 0 0 2.5px var(--gold),
+        inset 0 0 0 2.5px var(--gold);
+}
+
+/* ===== Ornate Islamic Corner Medallions ===== */
+.corner-ornament {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    z-index: 20;             /* Appears above borders and text */
+    pointer-events: none;    /* Ensures it does not block text selection/clicks */
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.corner-ornament svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Exact placement at the inner corners, slightly overlapping the border intersection */
+.corner-ornament.top-left {
+    top: 6px;
+    left: 6px;
+}
+
+.corner-ornament.top-right {
+    top: 6px;
+    right: 6px;
+}
+
+.corner-ornament.bottom-left {
+    bottom: 6px;
+    left: 6px;
+}
+
+.corner-ornament.bottom-right {
+    bottom: 6px;
+    right: 6px;
+}
+
+/* Rotate slightly on hover to give a premium dynamic feel */
+.mushaf-page-border-wrapper:hover .corner-ornament.top-left {
+    transform: scale(1.08) rotate(-5deg);
+}
+.mushaf-page-border-wrapper:hover .corner-ornament.top-right {
+    transform: scale(1.08) rotate(5deg);
+}
+.mushaf-page-border-wrapper:hover .corner-ornament.bottom-left {
+    transform: scale(1.08) rotate(5deg);
+}
+.mushaf-page-border-wrapper:hover .corner-ornament.bottom-right {
+    transform: scale(1.08) rotate(-5deg);
 }
 
 /* ===== Scrollable Page Content ===== */
 .page-content-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 1.5rem 2.5rem;
-    background: #fffdf6;
+    padding: 2.2rem 3.5rem;  /* Generous padding so text never overlaps borders */
+    background: transparent;  /* Inherit wrapper cream background */
     direction: rtl;
     scroll-behavior: smooth;
+    position: relative;
+    z-index: 10;
 }
 
 /* Hide scrollbar but allow scroll */
@@ -504,7 +586,8 @@
 
 /* ===== Surah Divider ===== */
 .surah-divider {
-    margin: 1.0rem 0 0.4rem;
+    margin: 0px;
+    margin-top: -20px;
     direction: rtl;
     line-height: 3;
 }
@@ -597,7 +680,7 @@
 
 /* ===== Ayah Layout ===== */
 .ayahs-list {
-    line-height: 5.1;
+    line-height: 4.9;
     user-select: text;
 }
 
@@ -640,7 +723,8 @@
     color: var(--green-dark);
     margin: 0 0.5rem;
     user-select: none;
-    vertical-align: middle;
+    vertical-align: bottom;
+    margin-bottom: 2px;
     cursor: pointer;
     background: transparent;
     transition: all 0.2s ease;

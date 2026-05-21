@@ -146,95 +146,131 @@
 
         <!-- ===== Mushaf Page Content ===== -->
         <div class="mushaf-page-area">
-            <div class="page-content-scroll" #pageScroll (mouseup)="handleSelection()" (touchend)="handleSelection()"
-                (contextmenu)="onContextMenu($event)">
+            
+            <div class="mushaf-page-border-wrapper">
+                <!-- Ornate Corner Medallions (Intricate Gold & Green Vector SVGs) -->
+                <div class="corner-ornament top-left">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="rgba(200, 168, 75, 0.05)" />
+                        <path d="M50 5 L63 37 L95 50 L63 63 L50 95 L37 63 L5 50 L37 37 Z" fill="#c8a84b" stroke="#014d1e" stroke-width="1.5"/>
+                        <path d="M50 14 L60 40 L86 50 L60 60 L50 86 L40 60 L14 50 L40 40 Z" fill="#014d1e" stroke="#c8a84b" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="14" fill="#014d1e" stroke="#c8a84b" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="8" fill="#c8a84b"/>
+                        <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+                        <path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="corner-ornament top-right">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="rgba(200, 168, 75, 0.05)" />
+                        <path d="M50 5 L63 37 L95 50 L63 63 L50 95 L37 63 L5 50 L37 37 Z" fill="#c8a84b" stroke="#014d1e" stroke-width="1.5"/>
+                        <path d="M50 14 L60 40 L86 50 L60 60 L50 86 L40 60 L14 50 L40 40 Z" fill="#014d1e" stroke="#c8a84b" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="14" fill="#014d1e" stroke="#c8a84b" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="8" fill="#c8a84b"/>
+                        <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+                        <path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="corner-ornament bottom-left">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="rgba(200, 168, 75, 0.05)" />
+                        <path d="M50 5 L63 37 L95 50 L63 63 L50 95 L37 63 L5 50 L37 37 Z" fill="#c8a84b" stroke="#014d1e" stroke-width="1.5"/>
+                        <path d="M50 14 L60 40 L86 50 L60 60 L50 86 L40 60 L14 50 L40 40 Z" fill="#014d1e" stroke="#c8a84b" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="14" fill="#014d1e" stroke="#c8a84b" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="8" fill="#c8a84b"/>
+                        <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+                        <path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="corner-ornament bottom-right">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="rgba(200, 168, 75, 0.05)" />
+                        <path d="M50 5 L63 37 L95 50 L63 63 L50 95 L37 63 L5 50 L37 37 Z" fill="#c8a84b" stroke="#014d1e" stroke-width="1.5"/>
+                        <path d="M50 14 L60 40 L86 50 L60 60 L50 86 L40 60 L14 50 L40 40 Z" fill="#014d1e" stroke="#c8a84b" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="14" fill="#014d1e" stroke="#c8a84b" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="8" fill="#c8a84b"/>
+                        <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+                        <path d="M50 20 L50 30 M50 70 L50 80 M20 50 L30 50 M70 50 L80 50" stroke="#c8a84b" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
 
-                <div class="ayahs-list" *ngIf="pageAyahs().length; else emptyPage">
-                    <ng-container *ngFor="let item of pageAyahs(); trackBy: trackByAyah">
+                <div class="page-content-scroll" #pageScroll (mouseup)="handleSelection()" (touchend)="handleSelection()"
+                    (contextmenu)="onContextMenu($event)">
 
-                        <!-- Surah Divider (when surah changes within the page) -->
-                        <ng-container *ngIf="item.isFirstInSurah">
-                            <div class="surah-divider">
-                                <div class="surah-divider-inner">
+                    <div class="ayahs-list" *ngIf="pageAyahs().length; else emptyPage">
+                        <ng-container *ngFor="let item of pageAyahs(); trackBy: trackByAyah">
+
+                            <!-- Surah Divider (when surah changes within the page) -->
+                            <ng-container *ngIf="item.isFirstInSurah">
+                                <div class="surah-divider">
+                                    <div class="surah-divider-inner">
 
 
 
-                                    <div class="divider-info">
-                                        <span class="divider-arabic">{{ getSurahFontName(item.surahIndex) }}</span>
+                                        <div class="divider-info">
+                                            <span class="divider-arabic">{{ getSurahFontName(item.surahIndex) }}</span>
+                                        </div>
+                                        <span class="divider-translation">{{
+                                            surahList()[item.surahIndex]?.translated_name }}</span>
+
+                                        <span class="divider-place">
+                                            <ng-container
+                                                *ngIf="surahList()[item.surahIndex]?.revelation_place === 'مكية'; else madani">
+                                                🕋 مكية
+                                            </ng-container>
+                                            <ng-template #madani>
+                                                <img src="assets/green_dome.png" class="place-icon" alt="Madinah"> المدينة
+                                            </ng-template>
+                                            · {{ surahList()[item.surahIndex]?.verses_count }} آيات
+                                        </span>
                                     </div>
-                                    <span class="divider-translation">{{
-                                        surahList()[item.surahIndex]?.translated_name }}</span>
-
-                                    <span class="divider-place">
-                                        <ng-container
-                                            *ngIf="surahList()[item.surahIndex]?.revelation_place === 'مكية'; else madani">
-                                            🕋 مكية
-                                        </ng-container>
-                                        <ng-template #madani>
-                                            <img src="assets/green_dome.png" class="place-icon" alt="Madinah"> المدينة
-                                        </ng-template>
-                                        · {{ surahList()[item.surahIndex]?.verses_count }} آيات
-                                    </span>
                                 </div>
-                            </div>
-                            <!-- Bismillah (not for At-Tawbah, and only when surah has bismillah_pre) -->
-                            <div class="bismillah"
-                                *ngIf="surahList()[item.surahIndex]?.bismillah_pre === 'true' && item.surahIndex !== 8">
-                                بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                                <!-- Bismillah (not for At-Tawbah, and only when surah has bismillah_pre) -->
+                                <div class="bismillah"
+                                    *ngIf="surahList()[item.surahIndex]?.bismillah_pre === 'true' && item.surahIndex !== 8">
+                                    بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                                </div>
+
+                            </ng-container>
+
+                            <!-- Ayah Row -->
+                            <div class="ayah-item"
+                                [class.nav-underline]="isNavUnderlined(item.surahIndex, item.ayahIndexInSurah)">
+                                <span class="word-item" *ngFor="let word of item.words; let wi = index"
+                                    [attr.data-surah]="item.surahIndex" [attr.data-ayah]="item.ayahIndexInSurah"
+                                    [attr.data-word]="wi"
+                                    [class.nav-highlight]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    [class.search-highlight]="isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    [ngClass]="getNavHighlightPosition(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    [style.background]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(46,125,50,0.18), rgba(46,125,50,0.18))' : isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(255,193,7,0.2), rgba(255,193,7,0.2))' : getWordHighlightStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    [style.box-shadow]="getWordUnderlineStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    (click)="onWordClick($event)">
+                                    <span class="word-text">{{ word.word }} </span>
+                                    <mat-icon *ngIf="hasComment(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                        class="comment-indicator" [matTooltip]="'Has comments'">comment</mat-icon>
+                                </span>
+                                <!-- Ayah number badge -->
+                                <span class="ayah-number-circle noselect"
+                                    [class.bookmarked]="isBookmarked(item.surahIndex, item.ayahIndexInSurah)"
+                                    (click)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah); $event.stopPropagation()">
+                                    {{ item.ayahIndexInSurah + 1 }}
+                                </span>
                             </div>
 
                         </ng-container>
-
-                        <!-- Ayah Row -->
-                        <div class="ayah-item"
-                            [class.nav-underline]="isNavUnderlined(item.surahIndex, item.ayahIndexInSurah)">
-                            <span class="word-item" *ngFor="let word of item.words; let wi = index"
-                                [attr.data-surah]="item.surahIndex" [attr.data-ayah]="item.ayahIndexInSurah"
-                                [attr.data-word]="wi"
-                                [class.nav-highlight]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                [class.search-highlight]="isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                [ngClass]="getNavHighlightPosition(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                [style.background]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(46,125,50,0.18), rgba(46,125,50,0.18))' : isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(255,193,7,0.2), rgba(255,193,7,0.2))' : getWordHighlightStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                [style.box-shadow]="getWordUnderlineStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                (click)="onWordClick($event)">
-                                <span class="word-text">{{ word.word }} </span>
-                                <mat-icon *ngIf="hasComment(item.surahIndex, item.ayahIndexInSurah, wi)"
-                                    class="comment-indicator" [matTooltip]="'Has comments'">comment</mat-icon>
-                            </span>
-                            <!-- Ayah number badge -->
-                            <span class="ayah-number-circle noselect"
-                                [class.bookmarked]="isBookmarked(item.surahIndex, item.ayahIndexInSurah)"
-                                (click)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah); $event.stopPropagation()">
-                                {{ item.ayahIndexInSurah + 1 }}
-                            </span>
-                        </div>
-
-                    </ng-container>
-                </div>
-
-                <ng-template #emptyPage>
-                    <div class="empty-page">
-                        <mat-icon>hourglass_empty</mat-icon>
-                        <p>Loading page {{ currentPage() }}…</p>
                     </div>
-                </ng-template>
 
+                    <ng-template #emptyPage>
+                        <div class="empty-page">
+                            <mat-icon>hourglass_empty</mat-icon>
+                            <p>Loading page {{ currentPage() }}…</p>
+                        </div>
+                    </ng-template>
+
+                </div>
             </div>
 
-            <!-- Page Footer Nav -->
-            <div class="page-footer">
 
-                <button class="footer-arrow" (click)="nextPage()" [disabled]="currentPage() === totalPages">
-                    <mat-icon>chevron_left</mat-icon>
-                </button>
-                <span class="footer-page-info">
-                    {{ pageHeaderInfo().surahNames }} &mdash; Page {{ currentPage() }} / {{ totalPages }}
-                </span>
-                <button class="footer-arrow" (click)="prevPage()" [disabled]="currentPage() === 1">
-                    <mat-icon>chevron_right</mat-icon>
-                </button>
-
-            </div>
         </div>
 
     </div>
