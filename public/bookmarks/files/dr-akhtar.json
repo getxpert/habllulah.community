@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "version": 1,
+    "createdAt": 1716244800000,
+    "userID": "dr-akhtar"
+  },
+  "bookmarks": [
+    {
+      "id": "akhtar-bkmk-1",
+      "surahIndex": 1,
+      "ayahIndex": 254,
+      "timestamp": 1716244800000,
+      "createdAt": 1716244800000,
+      "modifiedAt": 1716244800000,
+      "surahName": "Al-Baqarah",
+      "title": "Ayatul Kursi",
+      "comment": "Verse of the Throne"
+    }
+  ],
+  "annotations": []
+}

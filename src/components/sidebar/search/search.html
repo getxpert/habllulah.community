@@ -1,0 +1,226 @@
+<div class="search-container">
+    <div class="search-sticky-header">
+        <div class="search-filters">
+            <mat-button-toggle-group name="searchFilters" aria-label="Search Filters" multiple
+                [formControl]="selectedFilters">
+                <mat-button-toggle value="word">Word (عربي)</mat-button-toggle>
+                <mat-button-toggle value="lemma">Lemma</mat-button-toggle>
+                <mat-button-toggle value="root_letters">Root Letters</mat-button-toggle>
+                <!--  <mat-button-toggle value="phonetic">Phonetic</mat-button-toggle>-->
+                <mat-button-toggle value="translation">Translation</mat-button-toggle>
+            </mat-button-toggle-group>
+        </div>
+
+        <!-- Two side-by-side search columns -->
+        <div class="search-inputs-row">
+            <!-- English Search Column -->
+            <div class="search-column">
+                <mat-form-field class="search-field" appearance="outline">
+                    <mat-label>Search English</mat-label>
+                    <mat-icon matPrefix>search</mat-icon>
+                    <input matInput [formControl]="englishSearchControl" [matAutocomplete]="englishAuto"
+                        placeholder="Type translation, root...">
+                    <mat-autocomplete #englishAuto="matAutocomplete" [displayWith]="displaySearchFn"
+                        (optionSelected)="onSearchOptionSelected($event.option.value)">
+                        @for (result of filteredEnglishResults$ | async; track result.matchedField +
+                        result.matchedValue) {
+                        <mat-option [value]="result">
+                            <div class="search-option">
+                                <span class="field-badge english-badge">{{ result.matchedField }}</span>
+                                <span class="search-value">{{ result.matchedValue }}</span>
+                                <span class="count-badge">{{ result.count }}×</span>
+                            </div>
+                        </mat-option>
+                        }
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+
+            <!-- Arabic Search Column (Buckwalter input) -->
+            <div class="search-column">
+                <mat-form-field class="search-field" appearance="outline">
+                    <mat-label>Search Arabic</mat-label>
+                    <mat-icon matPrefix>translate</mat-icon>
+                    <input style="font-family: Calibri;" matInput [formControl]="arabicSearchControl"
+                        [matAutocomplete]="arabicAuto" placeholder="Type Arabic or Buckwalter..." dir="rtl"
+                        class="arabic-cell">
+                    <button mat-icon-button matSuffix (click)="showBuckwalterHelp.set(!showBuckwalterHelp())" aria-label="Toggle Buckwalter Keyboard" type="button">
+                        <mat-icon>help_outline</mat-icon>
+                    </button>
+                    <mat-autocomplete #arabicAuto="matAutocomplete" [displayWith]="displaySearchFn"
+                        (optionSelected)="onSearchOptionSelected($event.option.value)">
+                        @for (result of filteredArabicResults$ | async; track result.matchedField +
+                        result.matchedValue) {
+                        <mat-option [value]="result">
+                            <div class="search-option">
+                                <span class="field-badge arabic-badge">{{ result.matchedField }}</span>
+                                <span class="search-value arabic-cell">{{ result.matchedValue }}</span>
+                                <span class="count-badge">{{ result.count }}×</span>
+                            </div>
+                        </mat-option>
+                        }
+                    </mat-autocomplete>
+                </mat-form-field>
+
+            </div>
+        </div>
+
+        <!-- Buckwalter Keyboard Layout Help -->
+        @if (showBuckwalterHelp()) {
+        <div class="buckwalter-help-container">
+            <div class="buckwalter-help-header">
+                <div class="title-with-icon">
+                    <mat-icon>keyboard</mat-icon>
+                    <h3>Buckwalter Keyboard</h3>
+                </div>
+                <div class="keyboard-actions">
+                    <button mat-icon-button (click)="undo()" [disabled]="historyIndex() === 0" matTooltip="Undo">
+                        <mat-icon>undo</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="redo()" [disabled]="historyIndex() === searchHistory().length - 1" matTooltip="Redo">
+                        <mat-icon>redo</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="backspace()" matTooltip="Backspace">
+                        <mat-icon>backspace</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="showBuckwalterHelp.set(false)" class="close-btn" matTooltip="Close">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="buckwalter-grid">
+                <div class="buckwalter-section">
+                    <h4>Basic Letters</h4>
+                    <div class="buckwalter-keys">
+                        <div class="bw-key" (click)="insertBuckwalterChar('A')"><span class="en">A</span><span class="ar">ا</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('b')"><span class="en">b</span><span class="ar">ب</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('t')"><span class="en">t</span><span class="ar">ت</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('v')"><span class="en">v</span><span class="ar">ث</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('j')"><span class="en">j</span><span class="ar">ج</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('H')"><span class="en">H</span><span class="ar">ح</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('x')"><span class="en">x</span><span class="ar">خ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('d')"><span class="en">d</span><span class="ar">د</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('*')"><span class="en">*</span><span class="ar">ذ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('r')"><span class="en">r</span><span class="ar">ر</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('z')"><span class="en">z</span><span class="ar">ز</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('s')"><span class="en">s</span><span class="ar">س</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('$')"><span class="en">$</span><span class="ar">ش</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('S')"><span class="en">S</span><span class="ar">ص</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('D')"><span class="en">D</span><span class="ar">ض</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('T')"><span class="en">T</span><span class="ar">ط</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('Z')"><span class="en">Z</span><span class="ar">ظ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('E')"><span class="en">E</span><span class="ar">ع</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('g')"><span class="en">g</span><span class="ar">غ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('f')"><span class="en">f</span><span class="ar">ف</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('q')"><span class="en">q</span><span class="ar">ق</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('k')"><span class="en">k</span><span class="ar">ك</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('l')"><span class="en">l</span><span class="ar">ل</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('m')"><span class="en">m</span><span class="ar">م</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('n')"><span class="en">n</span><span class="ar">ن</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('h')"><span class="en">h</span><span class="ar">ه</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('w')"><span class="en">w</span><span class="ar">و</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('y')"><span class="en">y</span><span class="ar">ي</span></div>
+                    </div>
+                </div>
+                <div class="buckwalter-section">
+                    <h4>Special & Variations</h4>
+                    <div class="buckwalter-keys">
+                        <div class="bw-key" (click)="insertBuckwalterChar('\'')"><span class="en">'</span><span class="ar">ء</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('|')"><span class="en">|</span><span class="ar">آ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('>')"><span class="en">&gt;</span><span class="ar">أ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('&')"><span class="en">&amp;</span><span class="ar">ؤ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('<')"><span class="en">&lt;</span><span class="ar">إ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('}')"><span class="en">{{ '}' }}</span><span class="ar">ئ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('p')"><span class="en">p</span><span class="ar">ة</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('Y')"><span class="en">Y</span><span class="ar">ى</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('_')"><span class="en">_</span><span class="ar">ـ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('`')"><span class="en">`</span><span class="ar">ٰ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('{')"><span class="en">{{ '{' }}</span><span class="ar">ٱ</span></div>
+                    </div>
+                    <h4 style="margin-top: 16px;">Harakat (Diacritics)</h4>
+                    <div class="buckwalter-keys">
+                        <div class="bw-key" (click)="insertBuckwalterChar('a')"><span class="en">a</span><span class="ar">َ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('i')"><span class="en">i</span><span class="ar">ِ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('u')"><span class="en">u</span><span class="ar">ُ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('F')"><span class="en">F</span><span class="ar">ً</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('K')"><span class="en">K</span><span class="ar">ٍ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('N')"><span class="en">N</span><span class="ar">ٌ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('~')"><span class="en">~</span><span class="ar">ّ</span></div>
+                        <div class="bw-key" (click)="insertBuckwalterChar('o')"><span class="en">o</span><span class="ar">ْ</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+
+        @if (selectedSearchResults().length > 0) {
+        <div class="search-results-header">
+            <h1>{{ selectedSearchLabel() }}</h1>
+            <mat-button-toggle-group [value]="viewMode()" (change)="viewMode.set($event.value)" aria-label="View Mode">
+                <mat-button-toggle value="grid" matTooltip="Cards View"><mat-icon>grid_view</mat-icon></mat-button-toggle>
+                <mat-button-toggle value="table" matTooltip="Table View"><mat-icon>view_list</mat-icon></mat-button-toggle>
+            </mat-button-toggle-group>
+        </div>
+        }
+    </div>
+
+    <div class="search-scrollable-content">
+        @if (selectedSearchResults().length > 0) {
+            @if (viewMode() === 'grid') {
+            <!-- ── Results Grid ─────────────────────────────── -->
+            <div class="search-results-grid">
+                @for (w of selectedSearchResults(); track w.index; let i = $index) {
+                <div class="search-result-card" (click)="goToWordInMushaf(w)">
+                    <div class="result-card-top">
+                        <span class="result-index">{{ i + 1 }}</span>
+                        <span class="result-ref">{{ w.surah }}:{{ w.ayah }}</span>
+                        <span class="result-surah">{{ getSurahName(w.surah) }}</span>
+                    </div>
+                    <div class="result-card-word">{{ w.word }}</div>
+                    <div class="result-card-translation">{{ w.translation }}</div>
+                    <div class="result-card-meta">
+                        <span class="result-pos">{{ w.POS }}</span>
+                        <span class="result-lemma">{{ w.lemma }}</span>
+                        <span class="result-root">{{ w.root_letters }}</span>
+                    </div>
+                </div>
+                }
+            </div>
+            } @else {
+            <!-- ── Results Table (alternative view) ─────────── -->
+            <div class="search-results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Translation</th>
+                            <th>Ayah</th>
+                            <th class="rtl-col">Surah Name</th>
+                            <th class="rtl-col">Word</th>
+                            <!-- <th>Phonetic</th> -->
+                            <th class="rtl-col">Lemma</th>
+                            <th class="rtl-col">Root</th>
+                            <th>POS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (w of selectedSearchResults(); track w.index; let i = $index) {
+                        <tr class="search-result-row" (click)="goToWordInMushaf(w)">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ w.translation }}</td>
+                            <td>{{ w.surah }}:{{ w.ayah }}</td>
+                            <td class="rtl-col arabic-cell">{{ getSurahName(w.surah) }}</td>
+                            <td class="rtl-col arabic-cell">{{ w.word }}</td>
+                            <!-- <td>{{ w.phonetic }}</td> -->
+                            <td class="rtl-col arabic-cell">{{ w.lemma }}</td>
+                            <td class="rtl-col arabic-cell">{{ w.root_letters }}</td>
+                            <td>{{ w.POS }}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        }
+    </div>
+</div>

@@ -1,0 +1,196 @@
+<div class="bookmarks-container">
+
+    <!-- ── Top Actions Area ───────────────────────────────────── -->
+    <div class="top-actions-row">
+        <!-- Last Read Card (Left) -->
+        <div class="last-read-card" *ngIf="lastRead()" (click)="goToLastRead()">
+            <mat-icon class="last-read-icon">history</mat-icon>
+            <div class="last-read-info">
+                <span class="last-read-label">Continue</span>
+                <span class="last-read-page">Page {{ lastRead()?.page }}</span>
+            </div>
+            <mat-icon class="last-read-arrow">chevron_right</mat-icon>
+        </div>
+        <div class="last-read-card empty" *ngIf="!lastRead()"></div>
+
+        <!-- Sync Actions (Right) -->
+        <div class="sync-actions">
+            <button class="sync-action-btn" (click)="exportData()" matTooltip="Export Data">
+                <mat-icon>download</mat-icon>
+                <span>Export</span>
+            </button>
+            <button class="sync-action-btn" (click)="triggerImport()" matTooltip="Import Data">
+                <mat-icon>upload</mat-icon>
+                <span>Import</span>
+            </button>
+            <button class="sync-action-btn" [matMenuTriggerFor]="serverMenu" matTooltip="Server Published Lists">
+                <mat-icon>cloud_download</mat-icon>
+                <span>Lists</span>
+            </button>
+            <mat-menu #serverMenu="matMenu">
+                @for (list of availableServerLists(); track list.title) {
+                    <button mat-menu-item (click)="loadServerList(list.fileNames[0])">{{ list.title }}</button>
+                }
+                @if (availableServerLists().length === 0) {
+                    <button mat-menu-item disabled>No lists available</button>
+                }
+            </mat-menu>
+            <button class="sync-action-btn warn" (click)="resetData()" matTooltip="Reset All Data">
+                <mat-icon>delete_sweep</mat-icon>
+                <span>Reset</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ── Tab Switcher ───────────────────────────────────────── -->
+    <div class="tabs-row">
+        <button class="tab-btn" [class.active]="activeTab() === 'bookmarks'" (click)="activeTab.set('bookmarks')">
+            <mat-icon>bookmark</mat-icon>
+            <span>Bookmarks</span>
+            <span class="tab-badge" *ngIf="bookmarks().length">{{ bookmarks().length }}</span>
+        </button>
+        <button class="tab-btn" [class.active]="activeTab() === 'highlights'" (click)="activeTab.set('highlights')">
+            <mat-icon>palette</mat-icon>
+            <span>Highlights</span>
+            <span class="tab-badge" *ngIf="highlightAnnotations().length">{{ highlightAnnotations().length }}</span>
+        </button>
+    </div>
+
+    <!-- ── Bookmarks Tab ──────────────────────────────────────── -->
+    @if (activeTab() === 'bookmarks') {
+
+    <div *ngIf="bookmarks().length === 0" class="empty-state">
+        <mat-icon>bookmark_border</mat-icon>
+        <p>No bookmarks yet.</p>
+        <p>Go to the Mushaf and mark verses you want to return to.</p>
+    </div>
+
+    <div class="search-results-table" *ngIf="bookmarks().length > 0">
+        <table>
+            <thead>
+                <tr>
+                    <th class="actions-col">Actions</th>
+                    <th>Description</th>
+                    <th>Title</th>
+                    <th>Page</th>
+                    <th>Ayah</th>
+                    <th class="rtl-col">Surah</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (bookmark of bookmarks(); track bookmark.surahIndex + '-' + bookmark.ayahIndex) {
+                <tr class="search-result-row" (click)="goToBookmark(bookmark.surahIndex, bookmark.ayahIndex)">
+                    <td class="actions-col">
+                        <button mat-icon-button (click)="startEdit($event, bookmark)" matTooltip="Edit">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button color="warn"
+                            (click)="deleteBookmark($event, bookmark.surahIndex, bookmark.ayahIndex)"
+                            matTooltip="Delete">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                    <td class="description-cell arabic-cell">{{ bookmark.comment || '' }}</td>
+                    <td class="arabic-cell">{{ bookmark.title || '' }}</td>
+                    <td>{{ getPageNumber(bookmark) }}</td>
+                    <td>{{ bookmark.ayahIndex + 1 }}</td>
+                    <td class="rtl-col arabic-cell">{{ bookmark.surahName || 'Surah ' + (bookmark.surahIndex + 1) }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit Mode -->
+    <div *ngIf="editingBookmark() as eb" class="edit-mode">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Title</mat-label>
+            <input matInput [ngModel]="editTitle()" (ngModelChange)="editTitle.set($event)" placeholder="e.g., My Favorite Verse">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Comment</mat-label>
+            <textarea matInput [ngModel]="editComment()" (ngModelChange)="editComment.set($event)" placeholder="Add a note..."></textarea>
+        </mat-form-field>
+
+        <div class="edit-actions">
+            <button mat-button (click)="cancelEdit()">Cancel</button>
+            <button mat-raised-button color="primary" (click)="saveEdit()">Save</button>
+        </div>
+    </div>
+    }
+
+    <!-- ── Highlights Grid Tab ────────────────────────────────── -->
+    @if (activeTab() === 'highlights') {
+
+    <div *ngIf="highlightAnnotations().length === 0" class="empty-state">
+        <mat-icon>palette</mat-icon>
+        <p>No highlights or underlines yet.</p>
+        <p>Select text in the Mushaf to add annotations.</p>
+    </div>
+
+    <div class="search-results-table" *ngIf="highlightAnnotations().length > 0">
+        <table>
+            <thead>
+                <tr>
+                    <th class="actions-col">Actions</th>
+                    <th class="type-col">Type</th>
+                    <th class="rtl-col">Word</th>
+                    <th>Page</th>
+                    <th>Ayah</th>
+                    <th class="rtl-col">Surah</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (ann of highlightAnnotations(); track ann.id) {
+                <tr class="search-result-row" (click)="goToAnnotation(ann)">
+                    <td class="actions-col">
+                        <button mat-icon-button color="warn" (click)="deleteAnnotation($event, ann.id)" matTooltip="Delete">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                        <button mat-icon-button (click)="startEditAnnotation($event, ann)" matTooltip="Edit">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                    <td class="type-col">
+                        <div class="color-indicator" style="justify-content: center;">
+                            <span class="color-square" 
+                                  [class.square-filled]="ann.type === 'highlight'" 
+                                  [class.square-outline]="ann.type === 'underline'"
+                                  [style.border-color]="underlineColors[ann.colorIndex]"
+                                  [style.background-color]="ann.type === 'highlight' ? underlineColors[ann.colorIndex] : 'transparent'">
+                            </span>
+                        </div>
+                    </td>
+                    <td class="rtl-col arabic-cell">
+                        {{ getWordPreview(ann) }}
+                    </td>
+                    <td>{{ getAnnotationPageNumber(ann) }}</td>
+                    <td>{{ ann.ayahIndex + 1 }}</td>
+                    <td class="rtl-col arabic-cell">{{ ann.surahName || 'Surah ' + (ann.surahIndex + 1) }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit Annotation Mode -->
+    <div *ngIf="editingAnnotation() as ea" class="edit-mode">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Heading</mat-label>
+            <input matInput [ngModel]="editAnnotationHeading()" (ngModelChange)="editAnnotationHeading.set($event)" placeholder="Heading">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Note</mat-label>
+            <textarea matInput [ngModel]="editAnnotationText()" (ngModelChange)="editAnnotationText.set($event)" placeholder="Add a note..."></textarea>
+        </mat-form-field>
+
+        <div class="edit-actions">
+            <button mat-button (click)="cancelEditAnnotation()">Cancel</button>
+            <button mat-raised-button color="primary" (click)="saveEditAnnotation()">Save</button>
+        </div>
+    </div>
+    }
+
+</div>

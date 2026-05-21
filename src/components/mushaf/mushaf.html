@@ -1,0 +1,301 @@
+<div class="mushaf-container" *ngIf="quranDB.QDB">
+
+    <!-- ===== Fixed Page Header ===== -->
+    <div class="mushaf-page-header">
+
+        <button class="arrow-btn" (click)="nextPage()" [disabled]="currentPage() === totalPages"
+            matTooltip="Next page (←)">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        <!-- Right: Page chip -->
+        <div class="nav-chip-wrapper">
+            <button class="nav-chip page-chip" (click)="togglePageDropdown(); $event.stopPropagation()"
+                [class.chip-open]="pageDropdownOpen()">
+                <mat-icon class="chip-icon">import_contacts</mat-icon>
+                <span class="chip-label">Page</span>
+                <span class="chip-value">{{ currentPage() }}</span>
+                <span class="chip-total">/ {{ totalPages }}</span>
+                <mat-icon class="chip-caret">{{ pageDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            <div class="nav-dropdown page-dropdown" *ngIf="pageDropdownOpen()" (click)="$event.stopPropagation()">
+                <div class="dropdown-header">
+                    Jump to Page
+                    <input class="page-jump-input" type="number" min="1" max="604" placeholder="1–604"
+                        (keydown.enter)="onPageInputJump($any($event).target.value)"
+                        (blur)="onPageInputJump($any($event).target.value)" />
+                </div>
+                <div class="dropdown-scroll">
+                    <button class="dropdown-item page-item" *ngFor="let pg of pageNumbers"
+                        [class.active]="currentPage() === pg" (click)="goToPage(pg)">
+                        <span class="di-index">{{ pg }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button class="arrow-btn" (click)="prevPage()" [disabled]="currentPage() === 1" matTooltip="Previous page (→)">
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+        <!-- Centre: Surah chip -->
+        <div class="nav-chip-wrapper nav-chip-centre">
+            <button class="nav-chip surah-chip" (click)="toggleSurahDropdown(); $event.stopPropagation()"
+                [class.chip-open]="surahDropdownOpen()">
+                <mat-icon class="chip-icon">menu_book</mat-icon>
+                <span class="chip-arabic">{{ pageHeaderInfo().surahNames }}</span>
+                <mat-icon class="chip-caret">{{ surahDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            <div class="nav-dropdown surah-dropdown" *ngIf="surahDropdownOpen()" (click)="$event.stopPropagation()">
+                <div class="dropdown-header">Select Surah</div>
+                <div class="dropdown-scroll">
+                    <button class="dropdown-item" *ngFor="let surah of surahList(); let i = index"
+                        [class.active]="pageHeaderInfo().surahs.includes(surah)" (click)="goToSurah(i)">
+                        <span class="di-index">{{ i + 1 }}</span>
+                        <span class="di-arabic">{{ surah.name }}</span>
+                        <span class="di-latin">{{ surah.translated_name }}</span>
+                        <span class="di-place">
+                            <ng-container *ngIf="surah.revelation_place === 'مكية'; else madaniDropdownIcon">
+                                🕋
+                            </ng-container>
+                            <ng-template #madaniDropdownIcon>
+                                <img src="assets/green_dome.png" class="place-icon" alt="Madinah">
+                            </ng-template>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Left: Juz chip -->
+        <div class="nav-chip-wrapper">
+            <button class="nav-chip juz-chip" (click)="toggleJuzDropdown(); $event.stopPropagation()"
+                [class.chip-open]="juzDropdownOpen()">
+                <mat-icon class="chip-icon">auto_stories</mat-icon>
+                <span class="chip-label">Juz {{ pageHeaderInfo().juzNum }}</span>
+                <span class="chip-arabic">{{ pageHeaderInfo().juzName }}</span>
+                <mat-icon class="chip-caret">{{ juzDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            <div class="nav-dropdown juz-dropdown" *ngIf="juzDropdownOpen()" (click)="$event.stopPropagation()">
+                <div class="dropdown-header">Select Juz</div>
+                <div class="dropdown-scroll">
+                    <button class="dropdown-item" *ngFor="let juz of juzList(); let i = index"
+                        [class.active]="pageHeaderInfo().juzNum === i + 1" (click)="goToJuz(i)">
+                        <span class="di-index">{{ i + 1 }}</span>
+                        <span class="di-arabic">{{ juz.name }}</span>
+                        <span class="di-latin">{{ juz.phonetic }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nav arrows -->
+        <div class="page-arrow-group">
+
+
+
+
+        </div>
+
+        <!-- Font toggle dropdown -->
+        <div class="nav-chip-wrapper">
+            <button class="nav-chip" (click)="toggleFontDropdown(); $event.stopPropagation()"
+                [class.chip-open]="fontDropdownOpen()" style="padding: 0 0.5rem; gap: 0; height: 32px;">
+                <img src="assets/fontsicon.png" alt="Fonts"
+                    style="width: 24px; height:  24px; object-fit: contain; margin-left: -5px;">
+                <mat-icon class="chip-caret">{{ fontDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            <div class="nav-dropdown" *ngIf="fontDropdownOpen()" (click)="$event.stopPropagation()"
+                style="min-width: 220px; right: 0; left: auto; top: calc(100% + 12px);">
+                <div class="dropdown-header">Select Font</div>
+                <div class="dropdown-scroll" style="max-height: 400px;">
+                    <button class="dropdown-item" *ngFor="let font of fonts" [class.active]="selectedFont() === font"
+                        (click)="onFontChange(font); toggleFontDropdown()"
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.8rem; gap: 0.3rem;">
+                        <span class="di-arabic" [style.font-family]="font"
+                            style="font-size: 1.6rem; line-height: 1.2;">القرآن الكريم</span>
+                        <span class="di-latin" style="color: #6b7280; font-size: 0.75rem;">{{ font }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end header -->
+
+    <!-- ===== Main Body ===== -->
+    <div class="mushaf-layout" [style.--ayah-font-family]="selectedFont()">
+
+        <!-- Comments Margin -->
+        <div class="comments-margin" *ngIf="currentComments().length">
+            <div *ngFor="let comment of currentComments()" class="comment-bubble"
+                [style.border-left-color]="underlineColors[comment.colorIndex]">
+                <div class="comment-bubble-header">
+                    <span class="comment-bubble-heading">{{ comment.heading || 'Note' }}</span>
+                    <span class="comment-bubble-ayah">Ayah {{ comment.ayahIndex + 1 }}</span>
+                </div>
+                <div class="comment-bubble-text">{{ comment.text }}</div>
+                <div class="comment-bubble-actions">
+                    <button mat-icon-button (click)="editComment(comment)" class="comment-action-btn">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="deleteComment(comment)" class="comment-action-btn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Mushaf Page Content ===== -->
+        <div class="mushaf-page-area">
+            <div class="page-content-scroll" #pageScroll (mouseup)="handleSelection()" (touchend)="handleSelection()"
+                (contextmenu)="onContextMenu($event)">
+
+                <div class="ayahs-list" *ngIf="pageAyahs().length; else emptyPage">
+                    <ng-container *ngFor="let item of pageAyahs(); trackBy: trackByAyah">
+
+                        <!-- Surah Divider (when surah changes within the page) -->
+                        <ng-container *ngIf="item.isFirstInSurah">
+                            <div class="surah-divider">
+                                <div class="surah-divider-inner">
+
+
+
+                                    <div class="divider-info">
+                                        <span class="divider-arabic">{{ getSurahFontName(item.surahIndex) }}</span>
+                                    </div>
+                                    <span class="divider-translation">{{
+                                        surahList()[item.surahIndex]?.translated_name }}</span>
+
+                                    <span class="divider-place">
+                                        <ng-container
+                                            *ngIf="surahList()[item.surahIndex]?.revelation_place === 'مكية'; else madani">
+                                            🕋 مكية
+                                        </ng-container>
+                                        <ng-template #madani>
+                                            <img src="assets/green_dome.png" class="place-icon" alt="Madinah"> المدينة
+                                        </ng-template>
+                                        · {{ surahList()[item.surahIndex]?.verses_count }} آيات
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Bismillah (not for At-Tawbah, and only when surah has bismillah_pre) -->
+                            <div class="bismillah"
+                                *ngIf="surahList()[item.surahIndex]?.bismillah_pre === 'true' && item.surahIndex !== 8">
+                                بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                            </div>
+
+                        </ng-container>
+
+                        <!-- Ayah Row -->
+                        <div class="ayah-item"
+                            [class.nav-underline]="isNavUnderlined(item.surahIndex, item.ayahIndexInSurah)">
+                            <span class="word-item" *ngFor="let word of item.words; let wi = index"
+                                [attr.data-surah]="item.surahIndex" [attr.data-ayah]="item.ayahIndexInSurah"
+                                [attr.data-word]="wi"
+                                [class.nav-highlight]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                [class.search-highlight]="isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                [ngClass]="getNavHighlightPosition(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                [style.background]="isNavHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(46,125,50,0.18), rgba(46,125,50,0.18))' : isSearchHighlighted(item.surahIndex, item.ayahIndexInSurah, wi) ? 'linear-gradient(rgba(255,193,7,0.2), rgba(255,193,7,0.2))' : getWordHighlightStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                [style.box-shadow]="getWordUnderlineStyles(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                (click)="onWordClick($event)">
+                                <span class="word-text">{{ word.word }} </span>
+                                <mat-icon *ngIf="hasComment(item.surahIndex, item.ayahIndexInSurah, wi)"
+                                    class="comment-indicator" [matTooltip]="'Has comments'">comment</mat-icon>
+                            </span>
+                            <!-- Ayah number badge -->
+                            <span class="ayah-number-circle noselect"
+                                [class.bookmarked]="isBookmarked(item.surahIndex, item.ayahIndexInSurah)"
+                                (click)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah); $event.stopPropagation()">
+                                {{ item.ayahIndexInSurah + 1 }}
+                            </span>
+                        </div>
+
+                    </ng-container>
+                </div>
+
+                <ng-template #emptyPage>
+                    <div class="empty-page">
+                        <mat-icon>hourglass_empty</mat-icon>
+                        <p>Loading page {{ currentPage() }}…</p>
+                    </div>
+                </ng-template>
+
+            </div>
+
+            <!-- Page Footer Nav -->
+            <div class="page-footer">
+
+                <button class="footer-arrow" (click)="nextPage()" [disabled]="currentPage() === totalPages">
+                    <mat-icon>chevron_left</mat-icon>
+                </button>
+                <span class="footer-page-info">
+                    {{ pageHeaderInfo().surahNames }} &mdash; Page {{ currentPage() }} / {{ totalPages }}
+                </span>
+                <button class="footer-arrow" (click)="prevPage()" [disabled]="currentPage() === 1">
+                    <mat-icon>chevron_right</mat-icon>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+    <!-- end mushaf-layout -->
+
+    <!-- ===== Context Menu ===== -->
+    <div class="quran-context-menu" *ngIf="contextMenuVisible()" [style.top.px]="contextMenuPosition().y"
+        [style.left.px]="contextMenuPosition().x" (click)="$event.stopPropagation()">
+
+        <div class="menu-section">
+            <span class="menu-label">Highlight</span>
+            <div class="color-row">
+                <button *ngFor="let color of underlineColors; let ci = index" class="color-circle"
+                    [style.background-color]="hexToRgba(color, 0.2)" (click)="applyHighlight(ci)"
+                    [matTooltip]="colorLabels[ci]"></button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <span class="menu-label">Underline</span>
+            <div class="color-row">
+                <button *ngFor="let color of underlineColors; let ci = index" class="color-circle underline-circle"
+                    [style.background-color]="color" (click)="applyUnderline(ci)" [matTooltip]="colorLabels[ci]">
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-separator"></div>
+
+        <div class="menu-actions">
+            <button mat-button class="menu-btn" (click)="openCommentFromMenu()">
+                <mat-icon>comment</mat-icon> Add Comment
+            </button>
+            <button mat-button class="menu-btn clear-btn" (click)="clearSelectionAnnotations()">
+                <mat-icon>ink_eraser</mat-icon> Clear Format
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Comment Dialog ===== -->
+    <div class="comment-dialog-overlay" *ngIf="commentDialogOpen()" (click)="cancelComment()">
+        <div class="comment-dialog" (click)="$event.stopPropagation()">
+            <h3>{{ editingAnnotation() ? 'Edit Comment' : 'Add Comment' }}</h3>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Heading</mat-label>
+                <input matInput [ngModel]="commentHeading()" (ngModelChange)="commentHeading.set($event)"
+                    placeholder="e.g., Tafsir Note">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Comment</mat-label>
+                <textarea matInput [ngModel]="commentText()" (ngModelChange)="commentText.set($event)"
+                    placeholder="Write your comment..." rows="4"></textarea>
+            </mat-form-field>
+
+            <div class="dialog-actions">
+                <button mat-button (click)="cancelComment()">Cancel</button>
+                <button mat-raised-button color="primary" (click)="saveComment()">Save</button>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,116 @@
+@if(quranDB.ready()){
+<div class="home-shell">
+
+  <!-- ── Portrait small-screen panel switcher (≤600px) ────── -->
+  @if (isSmallPortrait()) {
+  <div class="portrait-switcher">
+    <button class="ps-btn" [class.active]="activePortraitPanel() === 'left'" (click)="activePortraitPanel.set('left')">
+      <mat-icon>looks_one</mat-icon><span>Panel 1</span>
+    </button>
+    <div class="ps-sep"></div>
+    <button class="ps-btn" [class.active]="activePortraitPanel() === 'right'"
+      (click)="activePortraitPanel.set('right')">
+      <mat-icon>looks_two</mat-icon><span>Panel 2</span>
+    </button>
+  </div>
+  }
+
+  <div class="home-workspace" [class.portrait]="isPortrait()">
+
+    <!-- ── LEFT PANEL ──────────────────────────────────────── -->
+    <div class="panel" [style.flex]="leftPanelSize() + ' ' + leftPanelSize() + ' 0%'">
+      <nav class="panel-nav">
+        <button class="nav-btn" [class.active]="leftPanel() === 'mushaf'" (click)="leftPanel.set('mushaf')"
+          title="Mushaf">
+          <mat-icon>menu_book</mat-icon><span class="nav-label">Mushaf</span>
+        </button>
+        <button class="nav-btn" [class.active]="leftPanel() === 'analytics'" (click)="leftPanel.set('analytics')"
+          title="Analytics">
+          <mat-icon>bar_chart</mat-icon><span class="nav-label">Analytics</span>
+        </button>
+        <a class="nav-btn" href="https://salah.hablullah.app/" target="_blank" title="Salah Clock" style="text-decoration: none;">
+          <mat-icon>access_time</mat-icon><span class="nav-label">Salah Clock</span>
+        </a>
+        <span class="nav-spacer"></span>
+        @if (logoVisibleInLeft()) {
+        <img src="../../assets/hablullah2.png" width="80px" alt="Logo">
+        }
+        @if (!isSmallPortrait()) {
+        <button class="nav-btn collapse-btn" (click)="toggleLeft()" [title]="leftCollapsed() ? 'Expand' : 'Collapse'">
+          <mat-icon>{{leftCollapseIcon()}}</mat-icon>
+        </button>
+        }
+      </nav>
+      <div class="panel-content">
+        @switch (leftPanel()) {
+        @case ('mushaf') { <app-mushaf></app-mushaf> }
+        @case ('analytics') { <app-analytics></app-analytics> }
+        }
+      </div>
+    </div>
+
+    <!-- ── RESIZER ─────────────────────────────────────────── -->
+    @if (!isSmallPortrait()) {
+    <div class="resizer" [class.portrait]="isPortrait()" (mousedown)="onResizerMouseDown($event)"
+      (touchstart)="onResizerTouchStart($event)">
+      <button class="resizer-btn" (click)="collapseFirst();  $event.stopPropagation()">
+        <mat-icon>{{firstIcon()}}</mat-icon>
+      </button>
+      <div class="resizer-grip">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="resizer-btn" (click)="collapseSecond(); $event.stopPropagation()">
+        <mat-icon>{{secondIcon()}}</mat-icon>
+      </button>
+    </div>
+    }
+
+    <!-- ── RIGHT PANEL ─────────────────────────────────────── -->
+    <div class="panel" [style.flex]="rightPanelSize() + ' ' + rightPanelSize() + ' 0%'">
+      <nav class="panel-nav">
+        @if (!isSmallPortrait()) {
+        <button class="nav-btn collapse-btn" (click)="toggleRight()" [title]="rightCollapsed() ? 'Expand' : 'Collapse'">
+          <mat-icon>{{rightCollapseIcon()}}</mat-icon>
+        </button>
+        <span class="nav-sep"></span>
+        }
+        <button class="nav-btn" [class.active]="rightPanel() === 'bookmarks'" (click)="rightPanel.set('bookmarks')"
+          title="Bookmarks">
+          <mat-icon>bookmark</mat-icon><span class="nav-label">Bookmarks</span>
+        </button>
+        <button class="nav-btn" [class.active]="rightPanel() === 'search'" (click)="rightPanel.set('search')"
+          title="Search">
+          <mat-icon>search</mat-icon><span class="nav-label">Search</span>
+        </button>
+        <button class="nav-btn" [class.active]="rightPanel() === 'grammar'" (click)="rightPanel.set('grammar')"
+          title="Grammar">
+          <mat-icon>translate</mat-icon><span class="nav-label">Grammar</span>
+        </button>
+        <button class="nav-btn" [class.active]="rightPanel() === 'tajweed'" (click)="rightPanel.set('tajweed')"
+          title="Tajweed">
+          <mat-icon>school</mat-icon><span class="nav-label">Tajweed</span>
+        </button>
+        <span class="nav-spacer"></span>
+        @if (logoVisibleInRight()) {
+        <img src="../../assets/hablullah2.png" style="margin-right: 52px;" width="80px" alt="Logo">
+
+        }
+      </nav>
+      <div class="panel-content">
+        @switch (rightPanel()) {
+        @case ('bookmarks') { <app-bookmarks></app-bookmarks> }
+        @case ('search') { <app-search></app-search> }
+        @case ('grammar') { <app-grammar></app-grammar> }
+        @case ('tajweed') { <app-tajweed></app-tajweed> }
+        }
+      </div>
+    </div>
+
+  </div>
+</div>
+} @else {
+<div class="loading-container">
+  <mat-progress-spinner color="primary" mode="indeterminate" [diameter]="100"></mat-progress-spinner>
+  <div class="loading-text">{{quranDB.status()}}</div>
+</div>
+}

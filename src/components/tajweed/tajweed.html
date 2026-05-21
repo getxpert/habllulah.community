@@ -1,0 +1,61 @@
+<div class="tajweed-container">
+  <div class="tajweed-header">
+    <mat-icon>menu_book</mat-icon>
+    <h2>Tajweed Rules</h2>
+    <p>12 Quran Tajweed Rules Explanation With Examples</p>
+  </div>
+
+  <div class="rules-list">
+    <mat-accordion multi>
+      @for (rule of rules; track rule.id) {
+        <mat-expansion-panel class="rule-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="tajweed-panel-title" dir="rtl">
+              <span class="rule-number">{{rule.id}}</span>
+              <span class="rule-arabic">{{rule.arabicTitle}}</span>
+              <span class="rule-english" dir="ltr">{{rule.englishTitle}}</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="rule-content">
+            <p class="rule-desc">{{rule.description}}</p>
+            
+            @if (rule.example) {
+              <div class="example-box" (click)="goToExample(rule.example.surahIndex, rule.example.ayahIndex, rule.example.text)">
+                <div class="example-icon">
+                  <mat-icon>link</mat-icon>
+                </div>
+                <div class="example-details">
+                  <span class="example-arabic">{{rule.example.text}}</span>
+                  <span class="example-ref">Surah {{rule.example.surahName}}, Ayah {{rule.example.ayahNumber}}</span>
+                </div>
+              </div>
+            }
+
+            @if (rule.subRules) {
+              <div class="sub-rules">
+                @for (sub of rule.subRules; track sub.name) {
+                  <div class="sub-rule-item">
+                    <h4>{{sub.name}}</h4>
+                    <p>{{sub.description}}</p>
+                    @if (sub.example) {
+                      <div class="example-box small" (click)="goToExample(sub.example.surahIndex, sub.example.ayahIndex, sub.example.text)">
+                        <div class="example-icon">
+                          <mat-icon>link</mat-icon>
+                        </div>
+                        <div class="example-details">
+                          <span class="example-arabic">{{sub.example.text}}</span>
+                          <span class="example-ref">Surah {{sub.example.surahName}}, Ayah {{sub.example.ayahNumber}}</span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </div>
+</div>

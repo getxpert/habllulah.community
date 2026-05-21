@@ -1,0 +1,356 @@
+// crossfilter.types.ts
+export type TableName = 'juz' | 'surah' | 'ayah' | 'words' | 'muqattaat';
+
+export interface Relation {
+  fromTable: TableName;
+  fromColumn: string;
+  toTable: TableName;
+  toColumn: string;
+}
+
+export interface GroupByOptions {
+  table: TableName;
+  groupByColumns: string[];
+  selectColumns?: string[];
+}
+
+export interface JoinResult {
+  [key: string]: any;
+}
+
+// crossfilter.class.ts
+export class CrossFilter {
+  private tables: Map<TableName, any[]> = new Map();
+  private relations: Relation[] = [];
+  private relationIndex: Map<string, Relation[]> = new Map();
+
+  /**
+   * Register a table with its data
+   */
+  public registerTable(tableName: TableName, data: any[]): void {
+    if (!data || !Array.isArray(data)) {
+      throw new Error(`Invalid data for table ${tableName}`);
+    }
+    this.tables.set(tableName, data);
+    console.log(`Table '${tableName}' registered with ${data.length} rows`);
+  }
+
+  /**
+   * Define a relationship between two tables
+   */
+  public addRelation(
+    fromTable: TableName,
+    fromColumn: string,
+    toTable: TableName,
+    toColumn: string
+  ): void {
+    const relation: Relation = {
+      fromTable,
+      fromColumn,
+      toTable,
+      toColumn
+    };
+
+    this.relations.push(relation);
+
+    // Index relations by table for faster lookup
+    const key = `${fromTable}:${toTable}`;
+    if (!this.relationIndex.has(key)) {
+      this.relationIndex.set(key, []);
+    }
+    this.relationIndex.get(key)!.push(relation);
+
+    console.log(`Relation added: ${fromTable}.${fromColumn} => ${toTable}.${toColumn}`);
+  }
+
+  /**
+   * Get all data from a specific table
+   */
+  public getTable(tableName: TableName): any[] {
+    const table = this.tables.get(tableName);
+    if (!table) {
+      throw new Error(`Table '${tableName}' not found`);
+    }
+    return table;
+  }
+
+  /**
+   * Group data by specified columns
+   */
+  public groupBy(options: GroupByOptions): any[] {
+    const { table, groupByColumns, selectColumns } = options;
+    const data = this.getTable(table);
+
+    const grouped = new Map<string, any[]>();
+
+    // Group the data
+    data.forEach(row => {
+      const key = groupByColumns.map(col => row[col]).join('|');
+      if (!grouped.has(key)) {
+        grouped.set(key, []);
+      }
+      grouped.get(key)!.push(row);
+    });
+
+    // Convert to array of grouped results
+    const results: any[] = [];
+    grouped.forEach((items, key) => {
+      const keyValues = key.split('|');
+      const groupedRow: any = {
+        _count: items.length,
+        _items: items
+      };
+
+      // Add group by column values
+      groupByColumns.forEach((col, index) => {
+        groupedRow[col] = keyValues[index];
+      });
+
+      // Add selected columns if specified
+      if (selectColumns && selectColumns.length > 0) {
+        selectColumns.forEach(col => {
+          groupedRow[col] = items.map(item => item[col]);
+        });
+      }
+
+      results.push(groupedRow);
+    });
+
+    return results;
+  }
+
+  /**
+   * Get words grouped by ayah
+   */
+  public getWordsByAyah(ayahId?: string): any[] {
+    const words = this.getTable('words');
+    const filteredWords = ayahId
+      ? words.filter(w => w.ayah_id === ayahId)
+      : words;
+
+    const grouped = this.groupDataBy(filteredWords, ['ayah_id']);
+
+    return grouped.map(group => ({
+      ayah_id: group.key.ayah_id,
+      word_count: group.items.length,
+      words: group.items
+    }));
+  }
+
+  /**
+   * Get words grouped by lemma
+   */
+  public getWordsByLemma(lemma?: string): any[] {
+    const words = this.getTable('words');
+    const filteredWords = lemma
+      ? words.filter(w => w.lemma === lemma)
+      : words;
+
+    const grouped = this.groupDataBy(filteredWords, ['lemma']);
+
+    return grouped.map(group => ({
+      lemma: group.key.lemma,
+      occurrence_count: group.items.length,
+      words: group.items
+    }));
+  }
+
+  /**
+   * Get words grouped by part of speech (POS)
+   */
+  public getWordsByPOS(pos?: string): any[] {
+    const words = this.getTable('words');
+    const filteredWords = pos
+      ? words.filter(w => w.POS === pos)
+      : words;
+
+    const grouped = this.groupDataBy(filteredWords, ['POS']);
+
+    return grouped.map(group => ({
+      pos: group.key.POS,
+      word_count: group.items.length,
+      words: group.items
+    }));
+  }
+
+  /**
+   * Join two tables based on their relationship
+   */
+  public join(
+    leftTable: TableName,
+    rightTable: TableName,
+    options?: {
+      leftColumns?: string[];
+      rightColumns?: string[];
+      type?: 'inner' | 'left';
+    }
+  ): JoinResult[] {
+    const leftData = this.getTable(leftTable);
+    const rightData = this.getTable(rightTable);
+
+    // Find the relation between tables
+    const relationKey = `${leftTable}:${rightTable}`;
+    const relations = this.relationIndex.get(relationKey);
+
+    if (!relations || relations.length === 0) {
+      throw new Error(`No relation found between ${leftTable} and ${rightTable}`);
+    }
+
+    const relation = relations[0]; // Use first relation if multiple exist
+    const joinType = options?.type || 'inner';
+
+    // Create index for faster lookup
+    const rightIndex = new Map<string, any[]>();
+    rightData.forEach(row => {
+      const key = row[relation.toColumn];
+      if (!rightIndex.has(key)) {
+        rightIndex.set(key, []);
+      }
+      rightIndex.get(key)!.push(row);
+    });
+
+    const results: JoinResult[] = [];
+
+    leftData.forEach(leftRow => {
+      const joinKey = leftRow[relation.fromColumn];
+      const rightRows = rightIndex.get(joinKey) || [];
+
+      if (rightRows.length > 0) {
+        rightRows.forEach(rightRow => {
+          const joined: any = {};
+
+          // Add left table columns
+          if (options?.leftColumns) {
+            options.leftColumns.forEach(col => {
+              joined[`${leftTable}_${col}`] = leftRow[col];
+            });
+          } else {
+            Object.keys(leftRow).forEach(key => {
+              joined[`${leftTable}_${key}`] = leftRow[key];
+            });
+          }
+
+          // Add right table columns
+          if (options?.rightColumns) {
+            options.rightColumns.forEach(col => {
+              joined[`${rightTable}_${col}`] = rightRow[col];
+            });
+          } else {
+            Object.keys(rightRow).forEach(key => {
+              joined[`${rightTable}_${key}`] = rightRow[key];
+            });
+          }
+
+          results.push(joined);
+        });
+      } else if (joinType === 'left') {
+        // Left join: include row even if no match
+        const joined: any = {};
+        Object.keys(leftRow).forEach(key => {
+          joined[`${leftTable}_${key}`] = leftRow[key];
+        });
+        results.push(joined);
+      }
+    });
+
+    return results;
+  }
+
+  /**
+   * Get words with their ayah information
+   */
+  public getWordsWithAyah(): JoinResult[] {
+    return this.join('words', 'ayah', {
+      leftColumns: ['index', 'word', 'translation', 'ayah_id'],
+      rightColumns: ['index', 'text', 'surah', 'surah_index']
+    });
+  }
+
+  /**
+   * Get words with their surah information
+   */
+  public getWordsWithSurah(): JoinResult[] {
+    return this.join('words', 'surah', {
+      leftColumns: ['index', 'word', 'translation', 'surah'],
+      rightColumns: ['index', 'name', 'latin', 'translated_name']
+    });
+  }
+
+  /**
+   * Get ayahs with their surah information
+   */
+  public getAyahsWithSurah(): JoinResult[] {
+    return this.join('ayah', 'surah', {
+      leftColumns: ['index', 'text', 'surah_index'],
+      rightColumns: ['index', 'name', 'latin', 'translated_name']
+    });
+  }
+
+  /**
+   * Get muqattaat with their surah information
+   */
+  public getMuqattaatWithSurah(): JoinResult[] {
+    return this.join('muqattaat', 'surah', {
+      leftColumns: ['index', 'surah_name', 'phonetic', 'muqaṭṭaāt'],
+      rightColumns: ['index', 'name', 'latin', 'revelation_place']
+    });
+  }
+
+  /**
+   * Helper method to group data by specified columns
+   */
+  private groupDataBy(data: any[], columns: string[]): Array<{ key: any, items: any[] }> {
+    const grouped = new Map<string, any[]>();
+
+    data.forEach(row => {
+      const keyObj: any = {};
+      columns.forEach(col => {
+        keyObj[col] = row[col];
+      });
+      const keyStr = JSON.stringify(keyObj);
+
+      if (!grouped.has(keyStr)) {
+        grouped.set(keyStr, []);
+      }
+      grouped.get(keyStr)!.push(row);
+    });
+
+    const results: Array<{ key: any, items: any[] }> = [];
+    grouped.forEach((items, keyStr) => {
+      results.push({
+        key: JSON.parse(keyStr),
+        items
+      });
+    });
+
+    return results;
+  }
+
+  /**
+   * Get statistics about registered tables
+   */
+  public getStats(): { [key: string]: any } {
+    const stats: any = {
+      tables: {},
+      relations: this.relations.length
+    };
+
+    this.tables.forEach((data, name) => {
+      stats.tables[name] = {
+        rowCount: data.length,
+        columns: data.length > 0 ? Object.keys(data[0]) : []
+      };
+    });
+
+    return stats;
+  }
+
+  /**
+   * Clear all tables and relations
+   */
+  public clear(): void {
+    this.tables.clear();
+    this.relations = [];
+    this.relationIndex.clear();
+  }
+}

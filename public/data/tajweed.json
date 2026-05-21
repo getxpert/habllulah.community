@@ -1,0 +1,107 @@
+[
+  {
+    "id": "izhaar",
+    "title_ar": "الإظهار",
+    "title_en": "Izhaar (Clear)",
+    "title_ur": "اظہار (واضح پڑھنا)",
+    "frequency_weight": 20,
+    "explanation_en": "Pronouncing the Noon Sakinah or Tanween clearly without nasalization (Ghunnah) when it is followed by any of the six throat letters: ء ه ع ح غ خ.",
+    "explanation_ur": "نون ساکن یا تنوین کو بغیر غنہ (ناک کی آواز) کے واضح طور پر پڑھنا جب اس کے بعد حروف حلقی (ء ه ع ح غ خ) میں سے کوئی حرف آئے۔",
+    "example": {
+      "surah": "Al-Fatihah",
+      "ayat": "1:7",
+      "start_word": "صِرَاطَ الَّذِينَ",
+      "end_word": "عَلَيْهِمْ",
+      "target_word": "أَنْعَمْتَ",
+      "context": "صِرَاطَ الَّذِينَ <span class='text-red-600 font-bold'>أَنْعَمْ</span>تَ عَلَيْهِمْ"
+    },
+    "search_terms": {
+      "pattern": "(نْ|ً|ٍ|ٌ)\\s*[ءهعحغخ]",
+      "description": "Regex matching Noon with Sukoon or any Tanween followed optionally by space, then a throat letter."
+    }
+  },
+  {
+    "id": "idghaam",
+    "title_ar": "الإدغام",
+    "title_en": "Idghaam (Merging)",
+    "title_ur": "ادغام (ملانا)",
+    "frequency_weight": 35,
+    "explanation_en": "Merging the Noon Sakinah or Tanween into the following letter if it is one of these six: ي ر م ل و ن. It is divided into Idghaam with Ghunnah (ي ن م و) and without Ghunnah (ل ر).",
+    "explanation_ur": "نون ساکن یا تنوین کو اگلے حرف میں ملا کر پڑھنا اگر اگلا حرف (ي ر م ل و ن) میں سے ہو۔ یہ غنہ کے ساتھ (ي ن م و) اور غنہ کے بغیر (ل ر) ہوتا ہے۔",
+    "example": {
+      "surah": "Al-Masad",
+      "ayat": "111:1",
+      "start_word": "تَبَّتْ يَدَا",
+      "end_word": "وَتَبَّ",
+      "target_word": "أَبِي لَهَبٍ وَتَبَّ",
+      "context": "تَبَّتْ يَدَا أَبِي لَهَب<span class='text-red-600 font-bold'>ٍ وَ</span>تَبَّ"
+    },
+    "search_terms": {
+      "pattern": "(نْ|ً|ٍ|ٌ)\\s*[يرملون]",
+      "description": "Regex matching Noon with Sukoon or Tanween followed by any of the Yarmaloon letters."
+    }
+  },
+  {
+    "id": "iqlab",
+    "title_ar": "الإقلاب",
+    "title_en": "Iqlab (Conversion)",
+    "title_ur": "اقلاب (بدلنا)",
+    "frequency_weight": 5,
+    "explanation_en": "Changing the Noon Sakinah or Tanween into a hidden Meem (م) with a nasal sound (Ghunnah) when it is followed by the letter Baa (ب). Usually marked with a small Meem in the script.",
+    "explanation_ur": "نون ساکن یا تنوین کے بعد اگر حرف 'ب' آ جائے تو نون کو 'م' سے بدل کر غنہ کے ساتھ پڑھنا۔ قرآن مجید میں عموماً اس جگہ ایک چھوٹی سی 'م' لکھی ہوتی ہے۔",
+    "example": {
+      "surah": "Al-Humazah",
+      "ayat": "104:4",
+      "start_word": "كَلَّا",
+      "end_word": "فِي الْحُطَمَةِ",
+      "target_word": "لَيُنْبَذَنَّ",
+      "context": "كَلَّا ۖ لَيُ<span class='text-red-600 font-bold'>نْبَ</span>ذَنَّ فِي الْحُطَمَةِ"
+    },
+    "search_terms": {
+      "pattern": "(نْ|ً|ٍ|ٌ)\\s*[ب]",
+      "description": "Regex matching Noon with Sukoon or Tanween followed by the letter Baa."
+    }
+  },
+  {
+    "id": "ikhfaa",
+    "title_ar": "الإخفاء",
+    "title_en": "Ikhfaa (Concealment)",
+    "title_ur": "اخفاء (چھپانا)",
+    "frequency_weight": 40,
+    "explanation_en": "Hiding the sound of the Noon Sakinah or Tanween with a Ghunnah (nasalization) when it is followed by any of the remaining 15 letters of the Arabic alphabet.",
+    "explanation_ur": "نون ساکن یا تنوین کی آواز کو ناک میں چھپا کر (غنہ کے ساتھ) پڑھنا جب اس کے بعد باقی ماندہ 15 حروف میں سے کوئی حرف آئے۔",
+    "example": {
+      "surah": "Al-Falaq",
+      "ayat": "113:2",
+      "start_word": "مِنْ",
+      "end_word": "خَلَقَ",
+      "target_word": "مِنْ شَرِّ",
+      "context": "مِ<span class='text-red-600 font-bold'>نْ شَ</span>رِّ مَا خَلَقَ"
+    },
+    "search_terms": {
+      "pattern": "(نْ|ً|ٍ|ٌ)\\s*[تثجدذزسشصضطظفقك]",
+      "description": "Regex matching Noon with Sukoon or Tanween followed by any of the 15 Ikhfaa letters."
+    }
+  },
+  {
+    "id": "qalqalah",
+    "title_ar": "القلقلة",
+    "title_en": "Qalqalah (Echo)",
+    "title_ur": "قلقلہ (گونج)",
+    "frequency_weight": 15,
+    "explanation_en": "Creating an echoing or bouncing sound when pronouncing the letters of Qalqalah (ق ط ب ج د) when they carry a Sukoon (either in the middle of a word or when stopping at the end of a word).",
+    "explanation_ur": "حروف قلقلہ (ق ط ب ج د) پر جب سکون (جزم) ہو یا ان پر وقف کیا جائے تو انہیں پڑھتے وقت آواز میں ایک گونج یا جنبش پیدا کرنا۔",
+    "example": {
+      "surah": "Al-Ikhlas",
+      "ayat": "112:1",
+      "start_word": "قُلْ هُوَ",
+      "end_word": "أَحَدٌ",
+      "target_word": "أَحَدٌ",
+      "context": "قُلْ هُوَ اللَّهُ أَحَ<span class='text-red-600 font-bold'>دٌ</span> (وقف)"
+    },
+    "search_terms": {
+      "pattern": "[قطبجد]ْ|[قطبجد](?=\\s*$)",
+      "description": "Regex matching Qalqalah letters with a Sukoon OR occurring at the end of a line/stop."
+    }
+  }
+]

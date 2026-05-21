@@ -1,0 +1,76 @@
+<div class="grammar-container">
+  <div class="grammar-header">
+    <mat-icon>translate</mat-icon>
+    <h2>Quranic Grammar</h2>
+    <p>Arabic Grammar (إعراب) — Based on the Quranic Arabic Corpus</p>
+  </div>
+
+  <div class="categories-list">
+    @for (cat of categories; track cat.id) {
+      <div class="category-section">
+        <div class="category-header" [style.borderLeftColor]="cat.color">
+          <mat-icon [style.color]="cat.color">{{cat.icon}}</mat-icon>
+          <div class="category-titles">
+            <h3>{{cat.title}}</h3>
+            <span class="category-arabic">{{cat.arabicTitle}}</span>
+          </div>
+        </div>
+
+        <mat-accordion multi>
+          @for (topic of cat.topics; track topic.id) {
+            <mat-expansion-panel class="topic-panel" [style.--accent-color]="cat.color">
+              <mat-expansion-panel-header>
+                <mat-panel-title class="grammar-panel-title" dir="rtl">
+                  <span class="topic-number" [style.background]="cat.color">{{topic.id}}</span>
+                  <span class="topic-arabic">{{topic.arabicTitle}}</span>
+                  <span class="topic-english" dir="ltr">{{topic.englishTitle}}</span>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <div class="topic-content">
+                <p class="topic-desc">{{topic.description}}</p>
+
+                @if (topic.example) {
+                  <div class="example-box" (click)="goToExample(topic.example.surahIndex, topic.example.ayahIndex, topic.example.text)">
+                    <div class="example-icon" [style.background]="cat.color + '18'" [style.color]="cat.color">
+                      <mat-icon>link</mat-icon>
+                    </div>
+                    <div class="example-details">
+                      <span class="example-arabic">{{topic.example.text}}</span>
+                      <span class="example-ref">Surah {{topic.example.surahName}}, Ayah {{topic.example.ayahNumber}}</span>
+                    </div>
+                  </div>
+                }
+
+                @if (topic.subTopics) {
+                  <div class="sub-topics">
+                    @for (sub of topic.subTopics; track sub.name) {
+                      <div class="sub-topic-item">
+                        <div class="sub-topic-header">
+                          <h4>{{sub.name}}</h4>
+                          <span class="sub-arabic-label">{{sub.arabicName}}</span>
+                        </div>
+                        <p>{{sub.description}}</p>
+                        @if (sub.example) {
+                          <div class="example-box small" (click)="goToExample(sub.example.surahIndex, sub.example.ayahIndex, sub.example.text)">
+                            <div class="example-icon" [style.background]="cat.color + '18'" [style.color]="cat.color">
+                              <mat-icon>link</mat-icon>
+                            </div>
+                            <div class="example-details">
+                              <span class="example-arabic">{{sub.example.text}}</span>
+                              <span class="example-ref">Surah {{sub.example.surahName}}, Ayah {{sub.example.ayahNumber}}</span>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      </div>
+    }
+  </div>
+</div>

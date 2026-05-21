@@ -1,0 +1,30 @@
+index,surah_name,surah,phonetic,muqattaat,complete_ayah
+1,al-Baqarah,2,ʾAlif Lām Mīm ,الٓمٓ,Yes
+2,Āl Imrān,3,ʾAlif Lām Mīm ,الٓمٓ,Yes
+3,al-Aʿrāf,7,ʾAlif Lām Mīm Ṣād ,الٓمٓصٓ,Yes
+4,Yūnus,10,ʾAlif Lām Rā ,الٓر,No
+5,Hūd,11,ʾAlif Lām Rā ,الٓر,No
+6,Yūsuf,12,ʾAlif Lām Rā ,الٓر,No
+7,Ar-Raʿd,13,ʾAlif Lām Mīm Rā ,الٓمٓر,No
+8,Ibrāhīm,14,ʾAlif Lām Rā ,الٓر,No
+9,al-Ḥijr,15,ʾAlif Lām Rā ,الٓر,No
+10,Maryam,19,Kāf Hā Yā ʿAin Ṣād ,كٓهيعٓصٓ,Yes
+11,Ṭā Hā,20,Ṭā Hā ,طه,Yes
+12,ash-Shuʿārāʾ,26,Ṭā Sīn Mīm ,طسٓمٓ,Yes
+13,an-Naml,27,Ṭā Sīn ,طسٓ,No
+14,al-Qaṣaṣ,28,Ṭā Sīn Mīm ,طسٓمٓ,Yes
+15,al-ʿAnkabūt,29,ʾAlif Lām Mīm ,الٓمٓ,Yes
+16,ar-Rūm,30,ʾAlif Lām Mīm ,الٓمٓ,Yes
+17,Luqmān,31,ʾAlif Lām Mīm ,الٓمٓ,Yes
+18,as-Sajdah,32,ʾAlif Lām Mīm ,الٓمٓ,Yes
+19,Yā Sīn,36,Yā Sīn ,يسٓ,Yes
+20,Ṣād,38,Ṣād ,صٓ,No
+21,Ghāfir,40,Ḥā Mīm ,حمٓ,Yes
+22,Fuṣṣilat,41,Ḥā Mīm ,حمٓ,Yes
+23,ash-Shūrā,42,Ḥā Mīm; ʿAin Sīn Qāf, حمٓ عٓسٓقٓ,Yes
+24,Az-Zukhruf,43,Ḥā Mīm,حمٓ,Yes
+25,Al Dukhān,44,Ḥā Mīm ,حمٓ,Yes
+26,al-Jāthiya,45,Ḥā Mīm ,حمٓ,Yes
+27,al-Aḥqāf,46,Ḥā Mīm ,حمٓ,Yes
+28,Qāf,50,Qāf ,قٓ,No
+29,Al-Qalam,68,Nūn ,نٓ,No

@@ -1,0 +1,71 @@
+<div class="comments-container">
+    <h2>Annotations</h2>
+
+    <div *ngIf="annotations().length === 0" class="empty-state">
+        <mat-icon>comment</mat-icon>
+        <p>No annotations yet.</p>
+        <p>Go to the Mushaf tab and use the toolbar to add highlights, underlines, or comments.</p>
+    </div>
+
+    <!-- Grid of all annotations -->
+    <div *ngIf="annotations().length > 0" class="grid-wrapper">
+        <app-grid [columnDefs]="columnDefs" [rowData]="annotations()"></app-grid>
+    </div>
+
+    <!-- Annotation cards below grid for quick overview & actions -->
+    <div *ngIf="annotations().length > 0" class="annotation-cards">
+        <mat-card *ngFor="let ann of annotations()" class="annotation-card"
+            [style.border-left-color]="underlineColors[ann.colorIndex]">
+
+            <!-- View mode -->
+            <div *ngIf="editingAnnotation()?.id !== ann.id" class="card-view">
+                <div class="card-header">
+                    <span class="card-type">{{ ann.typeIcon }}</span>
+                    <span class="card-title">{{ ann.heading || ann.surahDisplay + ' : ' + ann.ayahDisplay }}</span>
+                    <span class="card-color" [style.background-color]="underlineColors[ann.colorIndex]"></span>
+                </div>
+                <div *ngIf="ann.text" class="card-text">{{ ann.text }}</div>
+                <div class="card-meta">
+                    <span>{{ ann.surahDisplay }} — Ayah {{ ann.ayahDisplay }} — {{ ann.wordDisplay }}</span>
+                    <span>{{ ann.dateDisplay }}</span>
+                </div>
+                <div class="card-actions">
+                    <button mat-icon-button (click)="startEdit(ann)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteAnnotation(ann)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Edit mode -->
+            <div *ngIf="editingAnnotation()?.id === ann.id" class="card-edit">
+                <div class="edit-color-row">
+                    <button *ngFor="let color of underlineColors; let ci = index"
+                        class="color-circle-small"
+                        [style.background-color]="color"
+                        [class.active]="editColorIndex() === ci"
+                        (click)="editColorIndex.set(ci)">
+                    </button>
+                </div>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Heading</mat-label>
+                    <input matInput [ngModel]="editHeading()" (ngModelChange)="editHeading.set($event)">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Comment</mat-label>
+                    <textarea matInput [ngModel]="editText()" (ngModelChange)="editText.set($event)"
+                        rows="3"></textarea>
+                </mat-form-field>
+
+                <div class="edit-actions">
+                    <button mat-button (click)="cancelEdit()">Cancel</button>
+                    <button mat-raised-button color="primary" (click)="saveEdit()">Save</button>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

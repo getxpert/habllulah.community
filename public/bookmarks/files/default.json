@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "version": 1,
+    "createdAt": 1716244800000,
+    "userID": "system-default"
+  },
+  "bookmarks": [
+    {
+      "id": "default-bkmk-1",
+      "surahIndex": 0,
+      "ayahIndex": 0,
+      "timestamp": 1716244800000,
+      "createdAt": 1716244800000,
+      "modifiedAt": 1716244800000,
+      "surahName": "Al-Fatihah",
+      "title": "Opening",
+      "comment": "The Opening Chapter"
+    }
+  ],
+  "annotations": []
+}

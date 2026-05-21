@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Prophetic Journey: A Seerah Infographic</title>
+
+    <!-- Chosen Palette: Energetic & Vibrant (Amber #F59E0B, Royal Blue #2563EB, Emerald #10B981, Crimson #E11D48, Slate #0F172A) -->
+    <!-- Application Structure Plan: The SPA is structured as a vertical scrolling infographic, organized chronologically and thematically. It begins with high-level aggregate data (duration of phases) to set the context, progresses into a temporal analysis of event density to show the acceleration of history post-Hijrah, breaks down the nature of these events, and concludes with a structural sequence of key turning points. This flow guides the user from broad understanding to specific historical dynamics, using distinct visual sections to maintain engagement. -->
+    <!-- Visualization & Content Choices: 1. Makkan vs Madinan Years -> Goal: Compare/Inform -> Viz: Donut Chart -> Justification: Clearly displays the proportion of the 23-year mission spent in each city. Library: Chart.js. 2. Event Density per Year -> Goal: Change -> Viz: Bar Chart -> Justification: Illustrates the dramatic increase in historical milestones after the migration. Library: Chart.js. 3. Event Categories -> Goal: Compare -> Viz: Horizontal Bar Chart -> Justification: Breaks down the types of events (Battles, Treaties, Milestones) to show a balanced view of the era. Library: Chart.js. 4. Turning Points -> Goal: Organize/Process -> Viz: CSS Grid Flow -> Justification: Shows chronological progression without relying on prohibited SVG/Mermaid tools. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        .step-arrow::after {
+            content: '\2192';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #CBD5E1;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .step-arrow::after {
+                content: '\2193';
+                right: auto;
+                left: 50%;
+                bottom: -35px;
+                top: auto;
+                transform: translateX(-50%);
+            }
+        }
+
+        .last-step::after {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header class="gradient-bg text-white py-24 px-6 text-center border-b-8 border-[#F59E0B] relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 text-[20rem] leading-none pointer-events-none select-none"
+            style="font-family: serif;">&#9764;</div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span
+                class="bg-[#F59E0B] text-[#0F172A] font-bold tracking-widest uppercase text-xs px-3 py-1 rounded-full mb-6 inline-block">Historical
+                Data Visualization</span>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">The Prophetic Journey</h1>
+            <p class="text-xl md:text-2xl font-light text-blue-100 max-w-3xl mx-auto leading-relaxed">
+                A quantitative and thematic exploration of the Seerah (Biography) of Prophet Muhammad (PBUH), mapping
+                the 23-year era that transformed the Arabian Peninsula and the world.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <section class="mb-24">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-4xl font-bold text-[#1E3A8A] mb-4">1. The Era at a Glance</h2>
+                <p class="text-lg text-gray-600">
+                    The Prophetic mission spanned 23 years, neatly divided into two distinct geographical and thematic
+                    phases. The Makkan period focused on spiritual foundation and endurance under persecution, while the
+                    Madinan period focused on state-building, law, and defense.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-2xl card-shadow border-t-4 border-[#2563EB] text-center">
+                        <div class="text-5xl mb-4">&#127964;</div>
+                        <div class="text-4xl font-black text-[#0F172A] mb-2">13 <span
+                                class="text-lg font-normal text-gray-500">Years</span></div>
+                        <div class="text-sm font-bold text-[#2563EB] uppercase tracking-wide">Makkan Phase</div>
+                        <p class="text-sm text-gray-500 mt-2">Spiritual foundation & patience</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl card-shadow border-t-4 border-[#10B981] text-center">
+                        <div class="text-5xl mb-4">&#127796;</div>
+                        <div class="text-4xl font-black text-[#0F172A] mb-2">10 <span
+                                class="text-lg font-normal text-gray-500">Years</span></div>
+                        <div class="text-sm font-bold text-[#10B981] uppercase tracking-wide">Madinan Phase</div>
+                        <p class="text-sm text-gray-500 mt-2">State-building & societal law</p>
+                    </div>
+                    <div
+                        class="bg-white p-8 rounded-2xl card-shadow border-t-4 border-[#F59E0B] text-center sm:col-span-2">
+                        <div class="text-4xl mb-4">&#128214;</div>
+                        <div class="text-5xl font-black text-[#0F172A] mb-2">23 <span
+                                class="text-xl font-normal text-gray-500">Years</span></div>
+                        <div class="text-sm font-bold text-[#F59E0B] uppercase tracking-wide">Total Mission Duration
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl card-shadow">
+                    <h3 class="text-xl font-bold text-center mb-6">Proportion of the Prophetic Mission</h3>
+                    <div class="chart-container">
+                        <canvas id="phaseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full h-px bg-gray-200 my-16"></div>
+
+        <section class="mb-24">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-4xl font-bold text-[#1E3A8A] mb-4">2. The Acceleration of History</h2>
+                <p class="text-lg text-gray-600">
+                    While the Makkan period laid the philosophical groundwork, the migration (Hijrah) to Madinah
+                    catalyzed a rapid succession of historical milestones. The chart below visualizes the frequency of
+                    major documented events—including treaties, expeditions, and major revelations—demonstrating the
+                    high intensity of the final ten years.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 md:p-10 rounded-2xl card-shadow">
+                <h3 class="text-xl font-bold mb-8 text-center">Major Historical Milestones per Year</h3>
+                <div class="chart-container" style="max-width: 900px;">
+                    <canvas id="densityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full h-px bg-gray-200 my-16"></div>
+
+        <section class="mb-24">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-4xl font-bold text-[#1E3A8A] mb-4">3. Anatomy of the Milestones</h2>
+                <p class="text-lg text-gray-600">
+                    A quantitative breakdown of the major events reveals that the Seerah is not solely defined by
+                    conflict. Significant diplomatic treaties and profound societal milestones constitute a major
+                    portion of the historical record, underscoring a multifaceted approach to establishing the early
+                    Islamic community.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 md:p-10 rounded-2xl card-shadow">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full h-px bg-gray-200 my-16"></div>
+
+        <section class="mb-16">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold text-[#1E3A8A] mb-4">4. Sequence of Key Turning Points</h2>
+                <p class="text-lg text-gray-600">
+                    The establishment of the Islamic state followed a logical progression of challenges and
+                    breakthroughs. This sequence illustrates the critical path from systemic oppression to final
+                    victory.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-6 relative">
+                <div
+                    class="relative step-arrow bg-white p-6 rounded-xl border-2 border-gray-100 card-shadow text-center z-20">
+                    <div
+                        class="w-16 h-16 mx-auto bg-slate-100 rounded-full flex items-center justify-center text-2xl mb-4">
+                        &#128683;</div>
+                    <h4 class="font-bold text-[#0F172A] mb-2">The Boycott</h4>
+                    <p class="text-xs text-gray-500 font-semibold mb-2">7 BH - 4 BH</p>
+                    <p class="text-sm text-gray-600">Severe socio-economic isolation tests the resolve of the early
+                        Muslims in Makkah.</p>
+                </div>
+
+                <div
+                    class="relative step-arrow bg-white p-6 rounded-xl border-2 border-gray-100 card-shadow text-center z-20">
+                    <div
+                        class="w-16 h-16 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-2xl mb-4">
+                        &#128099;</div>
+                    <h4 class="font-bold text-[#0F172A] mb-2">The Hijrah</h4>
+                    <p class="text-xs text-gray-500 font-semibold mb-2">1 AH</p>
+                    <p class="text-sm text-gray-600">Strategic migration to Madinah, securing a base of operations and
+                        establishing the first state.</p>
+                </div>
+
+                <div
+                    class="relative step-arrow bg-white p-6 rounded-xl border-2 border-gray-100 card-shadow text-center z-20">
+                    <div
+                        class="w-16 h-16 mx-auto bg-amber-50 rounded-full flex items-center justify-center text-2xl mb-4">
+                        &#129309;</div>
+                    <h4 class="font-bold text-[#0F172A] mb-2">Treaty of Hudaybiyyah</h4>
+                    <p class="text-xs text-gray-500 font-semibold mb-2">6 AH</p>
+                    <p class="text-sm text-gray-600">A diplomatic masterstroke securing 10 years of peace, allowing
+                        exponential growth.</p>
+                </div>
+
+                <div
+                    class="relative last-step bg-white p-6 rounded-xl border-2 border-[#10B981] card-shadow text-center z-20">
+                    <div
+                        class="w-16 h-16 mx-auto bg-emerald-50 rounded-full flex items-center justify-center text-2xl mb-4">
+                        &#127775;</div>
+                    <h4 class="font-bold text-[#0F172A] mb-2">Conquest of Makkah</h4>
+                    <p class="text-xs text-gray-500 font-semibold mb-2">8 AH</p>
+                    <p class="text-sm text-gray-600">Bloodless reclamation of the holy city, solidifying authority over
+                        the Arabian Peninsula.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0F172A] text-slate-400 py-10 text-center text-sm">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="font-bold text-white mb-2">Infographic SPA created from Seerah Timeline Data</p>
+            <p>Data represents aggregate historical consensus. Dates are approximate conversions.</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const tooltipConfig = {
+            tooltip: {
+                backgroundColor: '#0F172A',
+                titleFont: { family: 'Inter', size: 14, weight: 'bold' },
+                bodyFont: { family: 'Inter', size: 13 },
+                padding: 12,
+                cornerRadius: 8,
+                callbacks: {
+                    title: function (tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const phaseLabels = [wrapLabel('Makkan Phase (13 Years)'), wrapLabel('Madinan Phase (10 Years)')];
+        const ctxPhase = document.getElementById('phaseChart').getContext('2d');
+        new Chart(ctxPhase, {
+            type: 'doughnut',
+            data: {
+                labels: phaseLabels,
+                datasets: [{
+                    data: [13, 10],
+                    backgroundColor: ['#2563EB', '#10B981'],
+                    borderWidth: 4,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: 'Inter' } } },
+                    ...tooltipConfig
+                }
+            }
+        });
+
+        const densityLabelsRaw = ['13-1 BH', '1 AH', '2 AH', '3 AH', '5 AH', '6 AH', '7 AH', '8 AH', '9 AH', '10 AH', '11 AH'];
+        const densityLabels = densityLabelsRaw.map(wrapLabel);
+        const ctxDensity = document.getElementById('densityChart').getContext('2d');
+        new Chart(ctxDensity, {
+            type: 'line',
+            data: {
+                labels: densityLabels,
+                datasets: [{
+                    label: 'Major Events',
+                    data: [6, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1],
+                    borderColor: '#E11D48',
+                    backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#F59E0B',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    ...tooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5], color: '#E2E8F0' },
+                        ticks: { stepSize: 1, font: { family: 'Inter' } },
+                        title: { display: true, text: 'Number of Documented Major Events', font: { family: 'Inter', weight: 'bold' } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter' } }
+                    }
+                }
+            }
+        });
+
+        const categoryLabelsRaw = ['Crucial Milestones & Revelations', 'Defensive Battles & Expeditions', 'Treaties & Diplomatic Pacts'];
+        const categoryLabels = categoryLabelsRaw.map(wrapLabel);
+        const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctxCategory, {
+            type: 'bar',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: 'Event Count',
+                    data: [9, 7, 4],
+                    backgroundColor: ['#F59E0B', '#E11D48', '#2563EB'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    ...tooltipConfig
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5], color: '#E2E8F0' },
+                        ticks: { stepSize: 1, font: { family: 'Inter' } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', weight: 'bold' } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

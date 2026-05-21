@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Default Bookmarks",
+    "description": "A basic set of default bookmarks to get started.",
+    "created": 1716244800000,
+    "modified": 1716244800000,
+    "ustaad": "System",
+    "downloaded": 0,
+    "currentlyLive": true,
+    "fileNames": [
+      "default.json"
+    ]
+  },
+  {
+    "title": "Dr. Akhtar's Highlights",
+    "description": "Key highlights and bookmarks shared by Dr. Akhtar.",
+    "created": 1716244800000,
+    "modified": 1716244800000,
+    "ustaad": "Dr. Akhtar",
+    "downloaded": 154,
+    "currentlyLive": true,
+    "fileNames": [
+      "dr-akhtar.json"
+    ]
+  }
+]

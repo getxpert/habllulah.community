@@ -1,0 +1,299 @@
+/* ============================================
+   Analytics Dashboard — Light Theme (One Screen Layout)
+   ============================================ */
+
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.analytics-dashboard {
+    padding: 10px 16px;
+    min-height: 100%;
+    background: #f5f6fa;
+}
+
+/* ── Active Filters Bar ── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.filter-bar-bottom {
+    position: sticky;
+    bottom: 10px;
+    z-index: 100;
+    margin-top: 10px;
+    margin-bottom: 0px;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.clear-btn {
+    margin-left: auto;
+    font-size: 11px;
+    height: 30px !important;
+    line-height: 30px !important;
+    border-color: rgba(231, 76, 60, 0.3) !important;
+    color: #E74C3C !important;
+}
+
+.clear-btn:hover {
+    background: rgba(231, 76, 60, 0.06) !important;
+}
+
+/* ── Chart Rows ── */
+.row-kpis-and-donuts,
+.chart-row-3,
+.chart-row-2-1,
+.chart-row-1 {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* 120px for scaled-down KPIs, 4 fractions for donuts */
+.row-kpis-and-donuts {
+    grid-template-columns: 140px repeat(4, 1fr) 140px;
+}
+
+.kpi-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.kpi-card {
+    flex: 1;
+    /* stretches evenly */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-card.small {
+    padding: 6px 10px;
+    gap: 8px;
+}
+
+.kpi-card.small .kpi-icon {
+    font-size: 20px;
+}
+
+.kpi-card.small .kpi-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kpi-card.small .kpi-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.2px;
+    line-height: 1.1;
+}
+
+.kpi-card.small .kpi-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.chart-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.chart-row-2-1 {
+    grid-template-columns: 2fr 1fr;
+}
+
+.chart-row-1 {
+    grid-template-columns: 1fr;
+}
+
+.chart-panel,
+.grid-panel {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-panel:hover,
+.grid-panel:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #d0d0d0;
+}
+
+.chart-title {
+    padding: 8px 12px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ── Container Sizing (To fit on one screen) ── */
+.chart-container,
+.grid-container {
+    padding: 4px;
+    flex-grow: 1;
+    /* allow it to stretch if needed, though heights specify */
+}
+
+.chart-container app-echarts,
+.grid-container app-grid {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.donut-height {
+    height: 180px;
+}
+
+.bar-grid-height {
+    height: 280px;
+}
+
+.bar-height {
+    height: 250px;
+}
+
+/* ── Responsive Fallbacks ── */
+@media (max-width: 1600px) {
+    .kpi-card.small .kpi-label {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .kpi-card.small .kpi-value {
+        font-size: 14px;
+    }
+
+    .row-kpis-and-donuts {
+        grid-template-columns: 120px repeat(4, 1fr) 120px;
+    }
+}
+
+@media (max-width: 1400px) {
+    .donut-height {
+        height: 160px;
+    }
+
+    .bar-grid-height {
+        height: 260px;
+    }
+
+    .bar-height {
+        height: 220px;
+    }
+
+    .row-kpis-and-donuts {
+        grid-template-columns: 110px repeat(4, 1fr) 110px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .row-kpis-and-donuts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kpi-column {
+        flex-direction: row;
+        grid-column: span 2;
+    }
+
+    .chart-row-2-1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .chart-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .row-kpis-and-donuts,
+    .chart-row-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-column {
+        flex-direction: column;
+        grid-column: span 1;
+    }
+
+    .bar-grid-height {
+        height: 350px;
+    }
+}

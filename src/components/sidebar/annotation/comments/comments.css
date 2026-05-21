@@ -1,0 +1,146 @@
+.comments-container {
+    padding: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.comments-container h2 {
+    font-size: 1.4rem;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #9ca3af;
+}
+
+.empty-state mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+.empty-state p {
+    margin: 0.3rem 0;
+}
+
+/* Grid */
+.grid-wrapper {
+    height: 300px;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Annotation cards */
+.annotation-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.annotation-card {
+    border-left: 4px solid #2E7D32;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+}
+
+.card-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-type {
+    font-size: 1.1rem;
+}
+
+.card-title {
+    font-weight: 600;
+    color: #1f2937;
+    flex: 1;
+}
+
+.card-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.card-text {
+    color: #4b5563;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #9ca3af;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0;
+    margin-top: 0.25rem;
+}
+
+.card-actions button {
+    transform: scale(0.75);
+}
+
+/* Edit mode */
+.card-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.edit-color-row {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.color-circle-small {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: all 0.15s;
+}
+
+.color-circle-small:hover {
+    transform: scale(1.15);
+}
+
+.color-circle-small.active {
+    border-color: #333;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #333;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}

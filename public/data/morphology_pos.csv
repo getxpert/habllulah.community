@@ -1,0 +1,45 @@
+Tag,Type,Arabic Name,Description
+N,Nouns,اسم,Noun
+PN,Nouns,اسم علم,Proper noun
+ADJ,Derived nominals,صفة,Adjective
+IMPN,Derived nominals,اسم فعل أمر,Imperative verbal noun
+PRON,Pronouns,ضمير,Personal pronoun
+DEM,Pronouns,اسم اشارة,Demonstrative pronoun
+REL,Pronouns,اسم موصول,Relative pronoun
+T,Adverbs,ظرف زمان,Time adverb
+LOC,Adverbs,ظرف مكان,Location adverb
+V,Verbs,فعل,Verb
+P,Prepositions,حرف جر,Preposition
+EMPH,lām Prefixes,لام التوكيد,Emphatic lām prefix
+IMPV,lām Prefixes,لام الامر,Imperative lām prefix
+PRP,lām Prefixes,لام التعليل,Purpose lām prefix
+CONJ,Conjunctions,حرف عطف,Coordinating conjunction
+SUB,Conjunctions,حرف مصدري,Subordinating conjunction
+ACC,Particles,حرف نصب,Accusative particle
+AMD,Particles,حرف استدراك,Amendment particle
+ANS,Particles,حرف جواب,Answer particle
+AVR,Particles,حرف ردع,Aversion particle
+CAUS,Particles,حرف سببية,Particle of cause
+CERT,Particles,حرف تحقيق,Particle of certainty
+CIRC,Particles,حرف حال,Circumstantial particle
+COM,Particles,واو المعية,Comitative particle
+COND,Particles,حرف شرط,Conditional particle
+EQ,Particles,حرف تسوية,Equalization particle
+EXH,Particles,حرف تحضيض,Exhortation particle
+EXL,Particles,حرف تفصيل,Explanation particle
+EXP,Particles,أداة استثناء,Exceptive particle
+FUT,Particles,حرف استقبال,Future particle
+INC,Particles,حرف ابتداء,Inceptive particle
+INT,Particles,حرف تفسير,Particle of interpretation
+INTG,Particles,حرف استفهام,Interogative particle
+NEG,Particles,حرف نفي,Negative particle
+PREV,Particles,حرف كاف,Preventive particle
+PRO,Particles,حرف نهي,Prohibition particle
+REM,Particles,حرف استئنافية,Resumption particle
+RES,Particles,أداة حصر,Restriction particle
+RET,Particles,حرف اضراب,Retraction particle
+RSLT,Particles,حرف واقع في جواب الشرط,Result particle
+SUP,Particles,حرف زائد,Supplemental particle
+SUR,Particles,حرف فجاءة,Surprise particle
+VOC,Particles,حرف نداء,Vocative particle
+INL,Disconnected Letters,حروف مقطعة,Quranic initials

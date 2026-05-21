@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Illuminated Path: Timeline of the Seerah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Chosen Palette: Warm Neutrals with Soft Gold and Emerald Accents -->
+    <!-- Application Structure Plan: The SPA uses a dashboard-style layout to immediately present the breadth of the Seerah through aggregate statistics and a temporal density chart. This is followed by a deeply interactive, filterable vertical timeline. This structure was chosen because the Seerah is fundamentally chronological, but users often want to isolate specific themes (like battles or treaties) or phases (Makkan vs. Madinan). By separating the high-level overview from the granular timeline, users can orient themselves before diving into specific historical details. -->
+    <!-- Visualization & Content Choices: The Seerah dataset -> Goal: Show event frequency over time -> Viz: Bar Chart (Chart.js) -> Interaction: Hover for tooltips -> Justification: A bar chart clearly illustrates the density of major historical events in the latter half of the Prophetic era -> Library: Chart.js (Canvas). Goal: Explore chronological events -> Viz: Vertical Interactive Timeline -> Interaction: Category filters -> Justification: Allows user-driven exploration of historical narratives without overwhelming text. -> Method: HTML/Tailwind/Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #FAFAF7;
+            color: #2D2D2A;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .serif {
+            font-family: 'Merriweather', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .timeline-container {
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            height: 100%;
+            width: 2px;
+            background-color: #E5E5E5;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .timeline-item-left {
+            justify-content: flex-start;
+        }
+
+        .timeline-item-right {
+            justify-content: flex-end;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-[#1A3636] text-[#F3EFE7] py-4 px-6 shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold serif tracking-wide flex items-center gap-2">
+                <span class="text-2xl">&#127769;</span> Seerah Timeline
+            </div>
+            <div class="hidden md:flex gap-6">
+                <button onclick="scrollToSection('overview')"
+                    class="hover:text-[#D4AF37] transition-colors">Overview</button>
+                <button onclick="scrollToSection('timeline')" class="hover:text-[#D4AF37] transition-colors">Interactive
+                    Timeline</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-[#2D2D2A] text-[#F3EFE7] py-20 px-6 text-center border-b-[6px] border-[#D4AF37]">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">The Life of Prophet Muhammad <span
+                    class="text-2xl align-super text-[#D4AF37]">(PBUH)</span></h1>
+            <p class="text-lg md:text-xl font-light leading-relaxed opacity-90">
+                An interactive journey through the key milestones, revelations, challenges, and triumphs that shaped the
+                foundation of Islam. Explore the chronological history from the Makkan period to the final days in
+                Madinah.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section id="overview" class="mb-20 fade-in">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-[#1A3636] mb-4">Historical Overview & Density</h2>
+                <p class="text-gray-700 max-w-3xl leading-relaxed text-lg">
+                    This section provides a macro-level view of the Prophetic era. The statistics highlight the
+                    distribution of time between the Makkan and Madinan phases. The chart below visualizes the frequency
+                    of major documented historical milestones per Hijri year, illustrating the intensity of events
+                    particularly after the migration to Madinah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 text-center transform hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">&#128214;</div>
+                    <div class="text-3xl font-bold text-[#1A3636] mb-1">23</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider font-semibold">Years of Prophethood</div>
+                </div>
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 text-center transform hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">&#127964;</div>
+                    <div class="text-3xl font-bold text-[#1A3636] mb-1">13</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider font-semibold">Years in Makkah</div>
+                </div>
+                <div
+                    class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 text-center transform hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">&#128333;</div>
+                    <div class="text-3xl font-bold text-[#1A3636] mb-1">10</div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider font-semibold">Years in Madinah</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6">
+                <h3 class="text-xl font-bold text-center mb-6 serif text-gray-800">Frequency of Major Events per Hijri
+                    Year</h3>
+                <div class="chart-container">
+                    <canvas id="seerahChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-20 fade-in">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-[#1A3636] mb-4">Interactive Chronology</h2>
+                <p class="text-gray-700 max-w-3xl leading-relaxed text-lg mb-8">
+                    Navigate through the specific events of the Seerah. Use the filters below to isolate events by their
+                    nature—such as significant milestones, treaties, or defensive expeditions (battles). The timeline
+                    flows chronologically from the events preceding the Hijrah (BH) to the final years (AH).
+                </p>
+
+                <div class="flex flex-wrap gap-3 justify-center md:justify-start" id="filter-container">
+                    <button data-filter="all"
+                        class="filter-btn active bg-[#1A3636] text-white px-5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm">All
+                        Events</button>
+                    <button data-filter="Makkan"
+                        class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-stone-100 px-5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm">Makkan
+                        Phase</button>
+                    <button data-filter="Madinan"
+                        class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-stone-100 px-5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm">Madinan
+                        Phase</button>
+                    <button data-filter="Battle"
+                        class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-stone-100 px-5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm">Battles
+                        & Expeditions</button>
+                    <button data-filter="Treaty"
+                        class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-stone-100 px-5 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm">Treaties
+                        & Alliances</button>
+                </div>
+            </div>
+
+            <div class="timeline-container py-10" id="timeline-list">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2D2D2A] text-gray-400 py-8 text-center text-sm">
+        <div class="max-w-4xl mx-auto px-6">
+            <p>Dates provided are approximate historical consensus values converted between the Hijri and Gregorian
+                calendars.</p>
+            <p class="mt-2">&copy; Interactive Seerah Explorer</p>
+        </div>
+    </footer>
+
+    <script>
+        const seerahData = [
+            { id: 1, yearNum: -13, displayYear: "13 BH", ceYear: "610 CE", phase: "Makkan", category: "Milestone", icon: "&#128214;", title: "First Revelation", desc: "In the Cave of Hira, the Angel Jibreel appears to Prophet Muhammad. The first verses of Surah Al-Alaq are revealed, marking the beginning of Prophethood." },
+            { id: 2, yearNum: -10, displayYear: "10 BH", ceYear: "613 CE", phase: "Makkan", category: "Milestone", icon: "&#128483;", title: "Public Preaching", desc: "After three years of secret proselytization, the Prophet receives the divine command to declare the message of Islam openly to the Quraysh." },
+            { id: 3, yearNum: -7, displayYear: "7 BH", ceYear: "616 CE", phase: "Makkan", category: "Milestone", icon: "&#128683;", title: "Boycott of Banu Hashim", desc: "The Quraysh enforce a severe social and economic boycott against the Prophet's clan, forcing them into the valley of Abu Talib for three agonizing years." },
+            { id: 4, yearNum: -3, displayYear: "3 BH", ceYear: "619 CE", phase: "Makkan", category: "Milestone", icon: "&#127762;", title: "Year of Sorrow", desc: "The boycott ends, but the Prophet suffers the immense loss of his beloved wife Khadijah and his protecting uncle Abu Talib shortly after." },
+            { id: 5, yearNum: -1.5, displayYear: "1.5 BH", ceYear: "620 CE", phase: "Makkan", category: "Milestone", icon: "&#10024;", title: "Al-Isra wal-Mi'raj", desc: "The miraculous Night Journey from Makkah to Jerusalem, and the subsequent Ascension to the Heavens. The five daily prayers are prescribed." },
+            { id: 6, yearNum: -1, displayYear: "1 BH", ceYear: "621 CE", phase: "Makkan", category: "Treaty", icon: "&#129309;", title: "First Pledge of Aqabah", desc: "A group of twelve men from Yathrib (Madinah) secretly meet the Prophet and pledge allegiance to him and the tenets of Islam." },
+            { id: 7, yearNum: 1, displayYear: "1 AH", ceYear: "622 CE", phase: "Madinan", category: "Milestone", icon: "&#127964;", title: "The Hijrah", desc: "The pivotal migration of the Prophet and his companions from Makkah to Madinah. This event marks the beginning of the Islamic Hijri calendar." },
+            { id: 8, yearNum: 1.1, displayYear: "1 AH", ceYear: "622 CE", phase: "Madinan", category: "Treaty", icon: "&#128220;", title: "Charter of Madinah", desc: "Drafting of the Constitution of Madinah, establishing a multi-religious Islamic state and formalizing relations between Muslims, Jewish tribes, and others." },
+            { id: 9, yearNum: 2, displayYear: "2 AH", ceYear: "624 CE", phase: "Madinan", category: "Milestone", icon: "&#128333;", title: "Change of Qibla", desc: "The direction of prayer is changed by divine revelation from Jerusalem to the Kaaba in Makkah." },
+            { id: 10, yearNum: 2.1, displayYear: "2 AH", ceYear: "624 CE", phase: "Madinan", category: "Battle", icon: "&#9876;", title: "Battle of Badr", desc: "The first major military confrontation. A significantly outnumbered Muslim force decisively defeats the Quraysh army during the month of Ramadan." },
+            { id: 11, yearNum: 3, displayYear: "3 AH", ceYear: "625 CE", phase: "Madinan", category: "Battle", icon: "&#9876;", title: "Battle of Uhud", desc: "The second major encounter with the Quraysh. Initial Muslim success turns into a setback after archers abandon their strategic position." },
+            { id: 12, yearNum: 5, displayYear: "5 AH", ceYear: "627 CE", phase: "Madinan", category: "Battle", icon: "&#128737;", title: "Battle of the Trench (Khandaq)", desc: "A massive confederate army besieges Madinah. The Muslims, advised by Salman al-Farsi, dig a trench around the vulnerable parts of the city to successfully defend it." },
+            { id: 13, yearNum: 6, displayYear: "6 AH", ceYear: "628 CE", phase: "Madinan", category: "Treaty", icon: "&#128362;", title: "Treaty of Hudaybiyyah", desc: "A pivotal 10-year peace treaty signed between the Muslims and the Quraysh. Though seemingly disadvantageous initially, it opens doors for massive peaceful expansion." },
+            { id: 14, yearNum: 7, displayYear: "7 AH", ceYear: "628 CE", phase: "Madinan", category: "Battle", icon: "&#9876;", title: "Battle of Khaybar", desc: "An expedition against the fortresses of Khaybar, resulting in a decisive Muslim victory and securing the northern flank of Madinah." },
+            { id: 15, yearNum: 8, displayYear: "8 AH", ceYear: "629 CE", phase: "Madinan", category: "Battle", icon: "&#9876;", title: "Battle of Mu'tah", desc: "A significant confrontation with the Byzantine Empire forces in the Levant following the murder of a Muslim envoy." },
+            { id: 16, yearNum: 8.1, displayYear: "8 AH", ceYear: "630 CE", phase: "Madinan", category: "Milestone", icon: "&#127775;", title: "Conquest of Makkah", desc: "Following the breach of the Hudaybiyyah treaty by allies of the Quraysh, the Prophet leads a massive army and bloodlessly conquers Makkah, clearing the Kaaba of idols." },
+            { id: 17, yearNum: 9, displayYear: "9 AH", ceYear: "630 CE", phase: "Madinan", category: "Battle", icon: "&#127957;", title: "Expedition of Tabuk", desc: "The final military expedition led personally by the Prophet towards the northern borders in response to rumors of a Byzantine invasion." },
+            { id: 18, yearNum: 9.1, displayYear: "9 AH", ceYear: "630-631 CE", phase: "Madinan", category: "Milestone", icon: "&#128101;", title: "Year of Delegations", desc: "Tribes from all over the Arabian Peninsula send delegations to Madinah to accept Islam and pledge allegiance to the Prophet." },
+            { id: 19, yearNum: 10, displayYear: "10 AH", ceYear: "632 CE", phase: "Madinan", category: "Milestone", icon: "&#129426;", title: "The Farewell Pilgrimage", desc: "The Prophet performs his only and final Hajj, delivering the famous Farewell Sermon (Khutbat al-Wida) outlining core Islamic human rights and values." },
+            { id: 20, yearNum: 11, displayYear: "11 AH", ceYear: "632 CE", phase: "Madinan", category: "Milestone", icon: "&#128367;", title: "Passing of the Prophet", desc: "On the 12th of Rabi' al-Awwal, Prophet Muhammad (PBUH) passes away in Madinah, leaving behind the Quran and his Sunnah." }
+        ];
+
+        function initChart() {
+            const ctx = document.getElementById('seerahChart').getContext('2d');
+
+            const yearCounts = {
+                "Pre-Hijrah": 6,
+                "1 AH": 2,
+                "2 AH": 2,
+                "3 AH": 1,
+                "4 AH": 0,
+                "5 AH": 1,
+                "6 AH": 1,
+                "7 AH": 1,
+                "8 AH": 2,
+                "9 AH": 2,
+                "10 AH": 1,
+                "11 AH": 1
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(yearCounts),
+                    datasets: [{
+                        label: 'Major Events Recorded',
+                        data: Object.values(yearCounts),
+                        backgroundColor: '#D4AF37',
+                        hoverBackgroundColor: '#1A3636',
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#2D2D2A',
+                            titleFont: { family: 'Merriweather', size: 14 },
+                            bodyFont: { family: 'Open Sans', size: 13 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1, color: '#666' },
+                            grid: { color: '#F0F0F0' },
+                            title: { display: true, text: 'Number of Key Events', color: '#666', font: { family: 'Open Sans' } }
+                        },
+                        x: {
+                            ticks: { color: '#666', maxRotation: 45, minRotation: 45 },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function getCategoryColor(category) {
+            if (category === 'Battle') return 'bg-red-50 text-red-700 border-red-200';
+            if (category === 'Treaty') return 'bg-blue-50 text-blue-700 border-blue-200';
+            return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        }
+
+        function renderTimeline(data) {
+            const container = document.getElementById('timeline-list');
+            container.innerHTML = '';
+
+            data.forEach((event, index) => {
+                const isLeft = index % 2 === 0;
+
+                const itemHTML = `
+                    <div class="relative flex flex-col md:flex-row justify-center items-center md:justify-between w-full mb-12 fade-in group">
+                        
+                        <div class="hidden md:block w-5/12 ${isLeft ? 'order-1 text-right pr-8' : 'order-3 text-left pl-8'}">
+                            ${isLeft ? `
+                                <h3 class="text-xl font-bold serif text-[#1A3636]">${event.title}</h3>
+                                <p class="text-sm text-gray-500 mb-3">${event.ceYear}</p>
+                                <p class="text-gray-700 leading-relaxed">${event.desc}</p>
+                                <span class="inline-block mt-3 px-3 py-1 border text-xs font-semibold rounded-full ${getCategoryColor(event.category)}">${event.category}</span>
+                            ` : ''}
+                        </div>
+
+                        <div class="z-10 flex items-center justify-center w-12 h-12 bg-white border-4 border-[#1A3636] rounded-full shadow-md order-1 md:order-2 text-xl group-hover:scale-110 transition-transform group-hover:border-[#D4AF37]">
+                            ${event.icon}
+                        </div>
+
+                        <div class="hidden md:block w-5/12 ${isLeft ? 'order-3 text-left pl-8' : 'order-1 text-right pr-8'}">
+                             ${!isLeft ? `
+                                <h3 class="text-xl font-bold serif text-[#1A3636]">${event.title}</h3>
+                                <p class="text-sm text-gray-500 mb-3">${event.ceYear}</p>
+                                <p class="text-gray-700 leading-relaxed">${event.desc}</p>
+                                <span class="inline-block mt-3 px-3 py-1 border text-xs font-semibold rounded-full ${getCategoryColor(event.category)}">${event.category}</span>
+                            ` : ''}
+                        </div>
+
+                        <div class="block md:hidden w-full mt-6 pl-14 order-2 relative">
+                            <div class="absolute left-6 top-0 bottom-0 w-px bg-gray-300 -z-10"></div>
+                            <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-lg font-bold serif text-[#1A3636]">${event.title}</h3>
+                                    <span class="text-sm font-bold text-[#D4AF37] whitespace-nowrap ml-2">${event.displayYear}</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mb-2">${event.ceYear}</p>
+                                <p class="text-gray-700 text-sm leading-relaxed mb-3">${event.desc}</p>
+                                <span class="inline-block px-2 py-1 border text-[10px] font-semibold rounded-full ${getCategoryColor(event.category)}">${event.category}</span>
+                            </div>
+                        </div>
+
+                        <div class="hidden md:block absolute top-1/2 -translate-y-1/2 ${isLeft ? 'left-[calc(50%+2rem)]' : 'right-[calc(50%+2rem)]'} text-[#D4AF37] font-bold text-lg">
+                            ${event.displayYear}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHTML);
+            });
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 py-10">No events found for this filter.</div>';
+            }
+        }
+
+        function handleFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-[#1A3636]', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-700');
+                    });
+
+                    const clickedBtn = e.target;
+                    clickedBtn.classList.remove('bg-white', 'text-gray-700');
+                    clickedBtn.classList.add('bg-[#1A3636]', 'text-white');
+
+                    const filterValue = clickedBtn.getAttribute('data-filter');
+
+                    let filteredData = seerahData;
+                    if (filterValue !== 'all') {
+                        filteredData = seerahData.filter(event =>
+                            event.phase === filterValue || event.category === filterValue
+                        );
+                    }
+
+                    renderTimeline(filteredData);
+                });
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderTimeline(seerahData);
+            handleFilters();
+        });
+    </script>
+</body>
+
+</html>

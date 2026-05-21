@@ -1,0 +1,31 @@
+index,name,start_surah,start_surah_name,start_verse,end_surah,end_surah_name,end_verse,phonetic,english
+1,آلم ,1,Al-Fatiha,1,2,Al-Baqarah,141,AlifLamMeem,These letters are called Muqatta’at (disjoined or disconnected letters) or Known to God
+2,سَيَقُولُ,2,Al-Baqarah,142,2,Al-Baqarah,252,Sayaqool,Will (they) say
+3,تِلْكَ ٱلْرُّسُلُ,2,Al-Baqarah,253,3,Al-Imran,92,TilkalRusul,These are the Messengers
+4,لن تنالوا,3,Al-Imran,93,4,An-Nisa,23,LanTanaLoo,You will not get
+5,وَٱلْمُحْصَنَاتُ,4,`An-Nisa,24,4,An-Nisa,147,WalMohsanat,And prohibited are the ones who are married
+6,لَا يُحِبُّ ٱللهُ,4,An-Nisa,148,5,Al-Ma'idah,81,LaYuhibbullah,God does not like
+7,وَإِذَا سَمِعُوا,5,Al-Ma'idah,82,6,Al-An'am,110,WaIzaSamiu,And when they hear
+8,وَلَوْ أَنَّنَا,6,Al-An'am,111,7,Al-A'raf,87,WaLauAnnana,And (even) if (that) we had
+9,قَالَ ٱلْمَلَأُ,7,Al-A'raf,88,8,Al-Anfal,40,QalalMalao,Said the chiefs (eminent ones)
+10,وَٱعْلَمُواْ,8,Al-Anfal,41,9,At-Tauba,92,WaA'lamu,And (you) know
+11,يَعْتَذِرُونَ,9,At-Tauba,93,11,Hud,5,Yatazeroon,Only the way (for blame)
+12,وَمَا مِنْ دَآبَّةٍ,11,Hud,6,12,Yusuf,52,WaMaminDa'abat,And there is no creature
+13,وَمَا أُبَرِّئُ,12,Yusuf,53,14,Ibrahim,52,WaMaUbrioo,And I do not acquit
+14,رُبَمَا,15,Al-Hijr,1,16,An-Nahl,128,Rubama,Perhaps those
+15,سُبْحَانَ ٱلَّذِى,17,Al-Isra(orBaniIsra'il),1,18,Al-Kahf,74,Subhanallazi,Exalted is the One (God) is who 
+16,قَالَ أَلَمْ,18,Al-Kahf,75,20,Ta-Ha,135,QalAlam,He (Al-Khidr) said: Did I not
+17,ٱقْتَرَبَ لِلْنَّاسِ,21,Al-Anbiyaa,1,22,Al-Hajj,78,Aqtarabo,Has (the time of) approached for Mankind (people)
+18,قَدْ أَفْلَحَ,23,Al-Muminun,1,25,Al-Furqan,20,QaddAflaha,Indeed (Certainly) successful
+19,وَقَالَ ٱلَّذِينَ,25,Al-Furqan,21,27,An-Naml,55,WaQalallazina,And said those who
+20,أَمَّنْ خَلَقَ,27,An-Naml,56,29,Al-Ankabut,45,A'manKhalaq,Is He Who created…
+21,أُتْلُ مَاأُوْحِیَ,29,Al-Ankabut,46,33,Al-Azhab,30,UtluMaOohi,Recite; [O Muhammad]; what has been revealed to you
+22,وَمَنْ يَّقْنُتْ,33,Al-Azhab,31,36,Ya-Sin,27,WaManyaqnut,And whoever is obedient (devoutly obeys)
+23,وَمَآ لي,36,Ya-Sin,28,39,Az-Zumar,31,WaMali,And what happened to me
+24,فَمَنْ أَظْلَمُ,39,Az-Zumar,32,41,Fussilat,46,FamanAzlam,So who is more unjust
+25,إِلَيْهِ يُرَدُّ,41,Fussilat,47,45,Al-Jasiyah,37,ElaheYuruddo,To Him (God) alone is attributed
+26,حم,46,Al-Ahqaf,1,51,Az-Dhariyat,30,Ha'aMeem,Known to God or Ha Meem
+27,قَالَ فَمَا خَطْبُكُم,51,Az-Dhariyat,31,57,Al-Hadid,29,QalaFamaKhatbukum,He (Ibrahim A.S.) said: Then what is your business (mission) here
+28,قَدْ سَمِعَ ٱللهُ,58,Al-Mujadilah,1,66,At-Tahrim,12,QaddSamiAllah,Indeed has God heard
+29,تَبَارَكَ ٱلَّذِى,67,Al-Mulk,1,77,Al-Mursalat,50,Tabarakallazi,Blessed is He (God)
+30,عَمَّ,78,An-Naba,1,114,An-Nas,6,AmmaYatasa'aloon,About what

@@ -1,0 +1,161 @@
+<div class="analytics-dashboard">
+    <!-- Row 1: Left KPIs + 4 Donuts + Right KPIs -->
+    <div class="row-kpis-and-donuts">
+        <!-- Left KPIs: Juz, Surahs, Ayahs -->
+        <div class="kpi-column">
+            <div class="kpi-card small">
+                <span class="kpi-icon">🔖</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ totalJuz }}</span>
+                    <span class="kpi-label">Juz</span>
+                </div>
+            </div>
+            <div class="kpi-card small">
+                <span class="kpi-icon">📕</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ totalSurahs | number }}</span>
+                    <span class="kpi-label">Surahs</span>
+                </div>
+            </div>
+            <div class="kpi-card small">
+                <span class="kpi-icon">📜</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ totalAyahs | number }}</span>
+                    <span class="kpi-label">Ayahs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Donut Charts -->
+        <div class="chart-panel">
+            <div class="chart-title">Words by Part of Speech</div>
+            <div class="chart-container donut-height">
+                <app-echarts [chartOptions]="posChartOptions" (chartClicked)="onPosClick($event)"
+                    (chartInitialized)="onChartInit('pos', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Revelation Place</div>
+            <div class="chart-container donut-height">
+                <app-echarts [chartOptions]="revelationChartOptions" (chartClicked)="onRevelationClick($event)"
+                    (chartInitialized)="onChartInit('revelation', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Ayah Marks</div>
+            <div class="chart-container donut-height">
+                <app-echarts [chartOptions]="marksChartOptions" (chartClicked)="onMarkClick($event)"
+                    (chartInitialized)="onChartInit('marks', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Muqatta'at Letters</div>
+            <div class="chart-container donut-height">
+                <app-echarts [chartOptions]="muqattaatChartOptions" (chartClicked)="onMuqattaatClick($event)"
+                    (chartInitialized)="onChartInit('muqattaat', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <!-- Right KPIs: Total Words, Unique Lemmas, Unique Roots -->
+        <div class="kpi-column">
+            <div class="kpi-card small">
+                <span class="kpi-icon">📖</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ totalWords | number }}</span>
+                    <span class="kpi-label">Total Words</span>
+                </div>
+            </div>
+            <div class="kpi-card small">
+                <span class="kpi-icon">🔤</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ uniqueLemmas | number }}</span>
+                    <span class="kpi-label">Unique Lemmas</span>
+                </div>
+            </div>
+            <div class="kpi-card small">
+                <span class="kpi-icon">🌿</span>
+                <div class="kpi-content">
+                    <span class="kpi-value">{{ uniqueRoots | number }}</span>
+                    <span class="kpi-label">Unique Roots</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: 2/3 and 1/3 (Bar Chart and Ayah Grid) -->
+    <div class="chart-row-2-1">
+        <div class="chart-panel">
+            <div class="chart-title">Ayahs per Surah</div>
+            <div class="chart-container bar-grid-height">
+                <app-echarts [chartOptions]="ayahPerSurahChartOptions" (chartClicked)="onAyahPerSurahClick($event)"
+                    (chartInitialized)="onChartInit('ayahPerSurah', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="grid-panel">
+            <div class="chart-title">Ayah List</div>
+            <div class="grid-container bar-grid-height">
+                <app-grid [columnDefs]="ayahColDefs" [rowData]="ayahRowData"></app-grid>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: 3 Columns -->
+    <div class="chart-row-3">
+        <div class="chart-panel">
+            <div class="chart-title">Surahs per Juz</div>
+            <div class="chart-container bar-height">
+                <app-echarts [chartOptions]="surahPerJuzChartOptions" (chartClicked)="onSurahPerJuzClick($event)"
+                    (chartInitialized)="onChartInit('surahPerJuz', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Top 5 Root Letters</div>
+            <div class="chart-container bar-height">
+                <app-echarts [chartOptions]="rootChartOptions" (chartClicked)="onRootClick($event)"
+                    (chartInitialized)="onChartInit('root', $event)">
+                </app-echarts>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Top 5 Lemmas</div>
+            <div class="chart-container bar-height">
+                <app-echarts [chartOptions]="lemmaChartOptions" (chartClicked)="onLemmaClick($event)"
+                    (chartInitialized)="onChartInit('lemma', $event)">
+                </app-echarts>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Filters Bar (Moved to bottom) -->
+    @if (activeFilters.length > 0) {
+    <div class="filter-bar filter-bar-bottom">
+        <span class="filter-label">Active Filters:</span>
+        <mat-chip-set>
+            @for (filter of activeFilters; track filter.label) {
+            <mat-chip (removed)="removeFilter(filter)" highlighted>
+                {{ filter.label }}
+                <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                </button>
+            </mat-chip>
+            }
+        </mat-chip-set>
+        <button mat-stroked-button color="warn" class="clear-btn" (click)="clearAllFilters()">
+            <mat-icon>filter_list_off</mat-icon>
+            Clear All
+        </button>
+    </div>
+    }
+</div>
