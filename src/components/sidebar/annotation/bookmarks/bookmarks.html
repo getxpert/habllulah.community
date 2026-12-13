@@ -81,12 +81,12 @@
                 @for (bookmark of bookmarks(); track bookmark.surahIndex + '-' + bookmark.ayahIndex) {
                 <tr class="search-result-row" (click)="goToBookmark(bookmark.surahIndex, bookmark.ayahIndex)">
                     <td class="actions-col">
-                        <button mat-icon-button (click)="startEdit($event, bookmark)" matTooltip="Edit">
+                        <button mat-icon-button (click)="startEdit($event, bookmark)" matTooltip="Edit" aria-label="Edit bookmark">
                             <mat-icon>edit</mat-icon>
                         </button>
                         <button mat-icon-button color="warn"
                             (click)="deleteBookmark($event, bookmark.surahIndex, bookmark.ayahIndex)"
-                            matTooltip="Delete">
+                            matTooltip="Delete" aria-label="Delete bookmark">
                             <mat-icon>delete</mat-icon>
                         </button>
                     </td>
@@ -145,10 +145,10 @@
                 @for (ann of highlightAnnotations(); track ann.id) {
                 <tr class="search-result-row" (click)="goToAnnotation(ann)">
                     <td class="actions-col">
-                        <button mat-icon-button color="warn" (click)="deleteAnnotation($event, ann.id)" matTooltip="Delete">
+                        <button mat-icon-button color="warn" (click)="deleteAnnotation($event, ann.id)" matTooltip="Delete" aria-label="Delete bookmark">
                             <mat-icon>delete</mat-icon>
                         </button>
-                        <button mat-icon-button (click)="startEditAnnotation($event, ann)" matTooltip="Edit">
+                        <button mat-icon-button (click)="startEditAnnotation($event, ann)" matTooltip="Edit" aria-label="Edit highlight">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
