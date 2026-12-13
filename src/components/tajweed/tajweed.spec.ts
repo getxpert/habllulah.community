@@ -1,3 +1,4 @@
+import { commonTestProviders } from '../../testing/test-providers';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Tajweed } from './tajweed';
@@ -8,7 +9,8 @@ describe('Tajweed', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Tajweed]
+      imports: [Tajweed],
+      providers: commonTestProviders,
     })
     .compileComponents();
 

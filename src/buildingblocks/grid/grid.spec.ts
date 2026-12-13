@@ -1,3 +1,4 @@
+import { commonTestProviders } from '../../testing/test-providers';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Grid } from './grid';
@@ -8,7 +9,8 @@ describe('Grid', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Grid]
+      imports: [Grid],
+      providers: commonTestProviders,
     })
     .compileComponents();
 

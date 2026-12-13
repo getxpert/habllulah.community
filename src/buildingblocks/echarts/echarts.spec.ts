@@ -1,3 +1,4 @@
+import { commonTestProviders } from '../../testing/test-providers';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Echarts } from './echarts';
@@ -8,7 +9,8 @@ describe('Echarts', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Echarts]
+      imports: [Echarts],
+      providers: commonTestProviders,
     })
       .compileComponents();
 

@@ -119,6 +119,10 @@ function evaluateMatch(
 ): number {
   if (!normValue) return 0;
 
+  // An exact match is always the most relevant result, whatever the mode
+  // (regex excepted, where the query is a pattern rather than a value).
+  if (mode !== MatchMode.REGEX && normValue === normQuery) return 1;
+
   switch (mode) {
     case MatchMode.EXACT:
       return normValue === normQuery ? 1 : 0;
