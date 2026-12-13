@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-//import { Qheader } from '../buildingblocks/qheader/qheader';
 import { Qfooter } from '../buildingblocks/qfooter/qfooter';
 import { QuranDB } from '../services/quran-db.service';
 
