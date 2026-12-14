@@ -2,7 +2,6 @@ import { inject, Injectable, signal } from '@angular/core';
 import { iQuranDB } from '../models/CSVs';
 import { DataService } from './data.service';
 import { Router } from '@angular/router';
-import { AuthService } from './auth.service';
 
 // ── New unified engine
 import { AdvancedRelationalSearchService } from '../Libs/search-crossfilter';
@@ -20,7 +19,6 @@ export class QuranDB {
     this.initDB();
   }
 
-  authService = inject(AuthService);
 
   /** Full raw dataset as loaded from CSV files. */
   public QDB!: iQuranDB;
@@ -52,7 +50,6 @@ export class QuranDB {
       this.status.set('Search engine initialising...');
       this.initEngine();
       this.status.set('Starting...');
-      this.authService.activate();
       this.ready.set(true);
     });
   }

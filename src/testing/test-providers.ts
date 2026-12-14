@@ -8,16 +8,13 @@ import { AuthService } from '../services/auth.service';
 /** A stand-in for AuthService so component tests don't need Firebase. */
 export const mockAuthService = {
   currentUser: signal(null),
-  isActivated: signal(false),
-  isAuthenticated: () => false,
-  activate: () => {},
-  deactivate: async () => {},
+  isSignedIn: signal(false),
+  signOut: async () => {},
   signInWithGoogle: async () => null,
   signInWithEmail: async () => null,
   signUpWithEmail: async () => null,
   sendMagicLink: async () => {},
   checkMagicLink: () => {},
-  signInAsGuest: async () => null,
 };
 
 /** Providers most component tests need: HTTP (mocked), router, no animations, mocked auth. */

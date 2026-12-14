@@ -31,6 +31,15 @@
         <a class="nav-btn" href="https://salah.hablullah.app/" target="_blank" rel="noopener noreferrer" title="Salah Clock (opens in a new tab)" style="text-decoration: none;">
           <mat-icon>access_time</mat-icon><span class="nav-label">Salah Clock</span>
         </a>
+        @if (authService.isSignedIn()) {
+        <button class="nav-btn" (click)="authService.signOut()" title="Sign out" aria-label="Sign out">
+          <mat-icon>logout</mat-icon><span class="nav-label">Sign out</span>
+        </button>
+        } @else {
+        <a class="nav-btn" routerLink="/signin" title="Sign in (optional)" style="text-decoration: none;">
+          <mat-icon>login</mat-icon><span class="nav-label">Sign in</span>
+        </a>
+        }
         <span class="nav-spacer"></span>
         @if (logoVisibleInLeft()) {
         <img src="../../assets/hablullah2.png" width="80px" alt="Hablullah">

@@ -17,12 +17,14 @@ import { Bookmarks } from '../sidebar/annotation/bookmarks/bookmarks';
 import { Search } from '../sidebar/search/search';
 import { Analytics } from "../analytics/analytics";
 import { Tajweed } from '../tajweed/tajweed';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-home',
   imports: [Mushaf, Bookmarks, Search,
     MatButtonModule, MatCardModule,
-    Analytics, MatIconModule, Grammar, MatProgressSpinnerModule, Tajweed],
+    Analytics, MatIconModule, Grammar, MatProgressSpinnerModule, Tajweed, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +34,8 @@ export class Home implements OnInit, OnDestroy {
   palettes: string[] = colourPalettes.colours;
 
   // ── Panel content selectors ────────────────────────────────
+  authService = inject(AuthService);
+
   leftPanel  = signal<string>('mushaf');
   rightPanel = signal<string>('search');
 
