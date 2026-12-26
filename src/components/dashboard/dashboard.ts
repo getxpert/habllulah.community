@@ -2,7 +2,10 @@ import { Component, computed, inject } from '@angular/core';
 import { QuranDB } from '../../services/quran-db.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { NgxEchartsDirective } from 'ngx-echarts';
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+import * as echarts from 'echarts/core';
+// Registers the chart types and components ECharts needs.
+import '../../buildingblocks/echarts/echarts';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,6 +14,7 @@ import { CommonModule } from '@angular/common';
   imports: [MatCardModule, MatIconModule, NgxEchartsDirective, CommonModule],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
+  providers: [provideEchartsCore({ echarts })],
 
 })
 export class Dashboard {

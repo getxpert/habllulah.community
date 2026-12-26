@@ -40,7 +40,7 @@ export class Signin implements OnInit {
 
   ngOnInit() {
     this.authService.checkMagicLink();
-    if (this.authService.isAuthenticated()) {
+    if (this.authService.isSignedIn()) {
         this.router.navigate(['/home']);
     }
   }
@@ -102,14 +102,7 @@ export class Signin implements OnInit {
     }
   }
 
-  async signInGuest() {
-    try {
-      await this.authService.signInAsGuest();
-      this.router.navigate(['/home']);
-    } catch (error) {
-      console.error('Guest Sign In failed', error);
-      this.authService.activate();
-      this.router.navigate(['/home']);
-    }
+  continueAsGuest() {
+    this.router.navigate(['/home']);
   }
 }

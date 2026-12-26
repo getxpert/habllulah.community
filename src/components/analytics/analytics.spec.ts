@@ -1,3 +1,4 @@
+import { commonTestProviders } from '../../testing/test-providers';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Analytics } from './analytics';
@@ -8,7 +9,8 @@ describe('Analytics', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Analytics]
+      imports: [Analytics],
+      providers: commonTestProviders,
     })
     .compileComponents();
 

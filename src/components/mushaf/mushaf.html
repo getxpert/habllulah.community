@@ -4,7 +4,7 @@
     <div class="mushaf-page-header">
 
         <button class="arrow-btn" (click)="nextPage()" [disabled]="currentPage() === totalPages"
-            matTooltip="Next page (←)">
+            matTooltip="Next page (←)" aria-label="Next page">
             <mat-icon>chevron_left</mat-icon>
         </button>
         <!-- Right: Page chip -->
@@ -20,7 +20,7 @@
             <div class="nav-dropdown page-dropdown" *ngIf="pageDropdownOpen()" (click)="$event.stopPropagation()">
                 <div class="dropdown-header">
                     Jump to Page
-                    <input class="page-jump-input" type="number" min="1" max="604" placeholder="1–604"
+                    <input class="page-jump-input" type="number" min="1" max="604" placeholder="1–604" aria-label="Jump to page number"
                         (keydown.enter)="onPageInputJump($any($event).target.value)"
                         (blur)="onPageInputJump($any($event).target.value)" />
                 </div>
@@ -32,7 +32,7 @@
                 </div>
             </div>
         </div>
-        <button class="arrow-btn" (click)="prevPage()" [disabled]="currentPage() === 1" matTooltip="Previous page (→)">
+        <button class="arrow-btn" (click)="prevPage()" [disabled]="currentPage() === 1" matTooltip="Previous page (→)" aria-label="Previous page">
             <mat-icon>chevron_right</mat-icon>
         </button>
         <!-- Centre: Surah chip -->
@@ -40,7 +40,7 @@
             <button class="nav-chip surah-chip" (click)="toggleSurahDropdown(); $event.stopPropagation()"
                 [class.chip-open]="surahDropdownOpen()">
                 <mat-icon class="chip-icon">menu_book</mat-icon>
-                <span class="chip-arabic">{{ pageHeaderInfo().surahNames }}</span>
+                <span class="chip-arabic" lang="ar" dir="rtl">{{ pageHeaderInfo().surahNames }}</span>
                 <mat-icon class="chip-caret">{{ surahDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
             </button>
             <div class="nav-dropdown surah-dropdown" *ngIf="surahDropdownOpen()" (click)="$event.stopPropagation()">
@@ -49,7 +49,7 @@
                     <button class="dropdown-item" *ngFor="let surah of surahList(); let i = index"
                         [class.active]="pageHeaderInfo().surahs.includes(surah)" (click)="goToSurah(i)">
                         <span class="di-index">{{ i + 1 }}</span>
-                        <span class="di-arabic">{{ surah.name }}</span>
+                        <span class="di-arabic" lang="ar" dir="rtl">{{ surah.name }}</span>
                         <span class="di-latin">{{ surah.translated_name }}</span>
                         <span class="di-place">
                             <ng-container *ngIf="surah.revelation_place === 'مكية'; else madaniDropdownIcon">
@@ -71,7 +71,7 @@
                 [class.chip-open]="juzDropdownOpen()">
                 <mat-icon class="chip-icon">auto_stories</mat-icon>
                 <span class="chip-label">Juz {{ pageHeaderInfo().juzNum }}</span>
-                <span class="chip-arabic">{{ pageHeaderInfo().juzName }}</span>
+                <span class="chip-arabic" lang="ar" dir="rtl">{{ pageHeaderInfo().juzName }}</span>
                 <mat-icon class="chip-caret">{{ juzDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
             </button>
             <div class="nav-dropdown juz-dropdown" *ngIf="juzDropdownOpen()" (click)="$event.stopPropagation()">
@@ -80,7 +80,7 @@
                     <button class="dropdown-item" *ngFor="let juz of juzList(); let i = index"
                         [class.active]="pageHeaderInfo().juzNum === i + 1" (click)="goToJuz(i)">
                         <span class="di-index">{{ i + 1 }}</span>
-                        <span class="di-arabic">{{ juz.name }}</span>
+                        <span class="di-arabic" lang="ar" dir="rtl">{{ juz.name }}</span>
                         <span class="di-latin">{{ juz.phonetic }}</span>
                     </button>
                 </div>
@@ -98,7 +98,7 @@
         <!-- Font toggle dropdown -->
         <div class="nav-chip-wrapper">
             <button class="nav-chip" (click)="toggleFontDropdown(); $event.stopPropagation()"
-                [class.chip-open]="fontDropdownOpen()" style="padding: 0 0.5rem; gap: 0; height: 32px;">
+                [class.chip-open]="fontDropdownOpen()" aria-label="Choose Quran font" style="padding: 0 0.5rem; gap: 0; height: 32px;">
                 <img src="assets/fontsicon.png" alt="Fonts"
                     style="width: 24px; height:  24px; object-fit: contain; margin-left: -5px;">
                 <mat-icon class="chip-caret">{{ fontDropdownOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
@@ -110,7 +110,7 @@
                     <button class="dropdown-item" *ngFor="let font of fonts" [class.active]="selectedFont() === font"
                         (click)="onFontChange(font); toggleFontDropdown()"
                         style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.8rem; gap: 0.3rem;">
-                        <span class="di-arabic" [style.font-family]="font"
+                        <span class="di-arabic" lang="ar" dir="rtl" [style.font-family]="font"
                             style="font-size: 1.6rem; line-height: 1.2;">القرآن الكريم</span>
                         <span class="di-latin" style="color: #6b7280; font-size: 0.75rem;">{{ font }}</span>
                     </button>
@@ -134,10 +134,10 @@
                 </div>
                 <div class="comment-bubble-text">{{ comment.text }}</div>
                 <div class="comment-bubble-actions">
-                    <button mat-icon-button (click)="editComment(comment)" class="comment-action-btn">
+                    <button mat-icon-button (click)="editComment(comment)" class="comment-action-btn" aria-label="Edit note">
                         <mat-icon>edit</mat-icon>
                     </button>
-                    <button mat-icon-button (click)="deleteComment(comment)" class="comment-action-btn">
+                    <button mat-icon-button (click)="deleteComment(comment)" class="comment-action-btn" aria-label="Delete note">
                         <mat-icon>delete</mat-icon>
                     </button>
                 </div>
@@ -197,7 +197,7 @@
                 <div class="page-content-scroll" #pageScroll (mouseup)="handleSelection()" (touchend)="handleSelection()"
                     (contextmenu)="onContextMenu($event)">
 
-                    <div class="ayahs-list" *ngIf="pageAyahs().length; else emptyPage">
+                    <div class="ayahs-list" lang="ar" dir="rtl" *ngIf="pageAyahs().length; else emptyPage">
                         <ng-container *ngFor="let item of pageAyahs(); trackBy: trackByAyah">
 
                             <!-- Surah Divider (when surah changes within the page) -->
@@ -210,7 +210,7 @@
                                         <div class="divider-info">
                                             <span class="divider-arabic">{{ getSurahFontName(item.surahIndex) }}</span>
                                         </div>
-                                        <span class="divider-translation">{{
+                                        <span class="divider-translation" lang="en" dir="ltr">{{
                                             surahList()[item.surahIndex]?.translated_name }}</span>
 
                                         <span class="divider-place">
@@ -252,6 +252,11 @@
                                 <!-- Ayah number badge -->
                                 <span class="ayah-number-circle noselect"
                                     [class.bookmarked]="isBookmarked(item.surahIndex, item.ayahIndexInSurah)"
+                                    role="button" tabindex="0"
+                                    [attr.aria-pressed]="isBookmarked(item.surahIndex, item.ayahIndexInSurah)"
+                                    [attr.aria-label]="(isBookmarked(item.surahIndex, item.ayahIndexInSurah) ? 'Remove bookmark from ayah ' : 'Bookmark ayah ') + (item.ayahIndexInSurah + 1)"
+                                    (keydown.enter)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah)"
+                                    (keydown.space)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah); $event.preventDefault()"
                                     (click)="toggleBookmark(item.surahIndex, item.ayahIndexInSurah); $event.stopPropagation()">
                                     {{ item.ayahIndexInSurah + 1 }}
                                 </span>
@@ -284,7 +289,7 @@
             <span class="menu-label">Highlight</span>
             <div class="color-row">
                 <button *ngFor="let color of underlineColors; let ci = index" class="color-circle"
-                    [style.background-color]="hexToRgba(color, 0.2)" (click)="applyHighlight(ci)"
+                    [style.background-color]="hexToRgba(color, 0.2)" (click)="applyHighlight(ci)" [attr.aria-label]="'Highlight: ' + colorLabels[ci]"
                     [matTooltip]="colorLabels[ci]"></button>
             </div>
         </div>
@@ -293,7 +298,7 @@
             <span class="menu-label">Underline</span>
             <div class="color-row">
                 <button *ngFor="let color of underlineColors; let ci = index" class="color-circle underline-circle"
-                    [style.background-color]="color" (click)="applyUnderline(ci)" [matTooltip]="colorLabels[ci]">
+                    [style.background-color]="color" (click)="applyUnderline(ci)" [attr.aria-label]="'Underline: ' + colorLabels[ci]" [matTooltip]="colorLabels[ci]">
                 </button>
             </div>
         </div>

@@ -42,7 +42,7 @@
                     <mat-label>Search Arabic</mat-label>
                     <mat-icon matPrefix>translate</mat-icon>
                     <input style="font-family: Calibri;" matInput [formControl]="arabicSearchControl"
-                        [matAutocomplete]="arabicAuto" placeholder="Type Arabic or Buckwalter..." dir="rtl"
+                        [matAutocomplete]="arabicAuto" placeholder="Type Arabic or Buckwalter..." dir="rtl" lang="ar"
                         class="arabic-cell">
                     <button mat-icon-button matSuffix (click)="showBuckwalterHelp.set(!showBuckwalterHelp())" aria-label="Toggle Buckwalter Keyboard" type="button">
                         <mat-icon>help_outline</mat-icon>
@@ -54,7 +54,7 @@
                         <mat-option [value]="result">
                             <div class="search-option">
                                 <span class="field-badge arabic-badge">{{ result.matchedField }}</span>
-                                <span class="search-value arabic-cell">{{ result.matchedValue }}</span>
+                                <bdi class="search-value arabic-cell" lang="ar">{{ result.matchedValue }}</bdi>
                                 <span class="count-badge">{{ result.count }}×</span>
                             </div>
                         </mat-option>
@@ -92,61 +92,61 @@
                 <div class="buckwalter-section">
                     <h4>Basic Letters</h4>
                     <div class="buckwalter-keys">
-                        <div class="bw-key" (click)="insertBuckwalterChar('A')"><span class="en">A</span><span class="ar">ا</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('b')"><span class="en">b</span><span class="ar">ب</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('t')"><span class="en">t</span><span class="ar">ت</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('v')"><span class="en">v</span><span class="ar">ث</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('j')"><span class="en">j</span><span class="ar">ج</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('H')"><span class="en">H</span><span class="ar">ح</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('x')"><span class="en">x</span><span class="ar">خ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('d')"><span class="en">d</span><span class="ar">د</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('*')"><span class="en">*</span><span class="ar">ذ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('r')"><span class="en">r</span><span class="ar">ر</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('z')"><span class="en">z</span><span class="ar">ز</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('s')"><span class="en">s</span><span class="ar">س</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('$')"><span class="en">$</span><span class="ar">ش</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('S')"><span class="en">S</span><span class="ar">ص</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('D')"><span class="en">D</span><span class="ar">ض</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('T')"><span class="en">T</span><span class="ar">ط</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('Z')"><span class="en">Z</span><span class="ar">ظ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('E')"><span class="en">E</span><span class="ar">ع</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('g')"><span class="en">g</span><span class="ar">غ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('f')"><span class="en">f</span><span class="ar">ف</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('q')"><span class="en">q</span><span class="ar">ق</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('k')"><span class="en">k</span><span class="ar">ك</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('l')"><span class="en">l</span><span class="ar">ل</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('m')"><span class="en">m</span><span class="ar">م</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('n')"><span class="en">n</span><span class="ar">ن</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('h')"><span class="en">h</span><span class="ar">ه</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('w')"><span class="en">w</span><span class="ar">و</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('y')"><span class="en">y</span><span class="ar">ي</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('A')" (keydown.enter)="insertBuckwalterChar('A')"><span class="en">A</span><span class="ar">ا</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('b')" (keydown.enter)="insertBuckwalterChar('b')"><span class="en">b</span><span class="ar">ب</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('t')" (keydown.enter)="insertBuckwalterChar('t')"><span class="en">t</span><span class="ar">ت</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('v')" (keydown.enter)="insertBuckwalterChar('v')"><span class="en">v</span><span class="ar">ث</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('j')" (keydown.enter)="insertBuckwalterChar('j')"><span class="en">j</span><span class="ar">ج</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('H')" (keydown.enter)="insertBuckwalterChar('H')"><span class="en">H</span><span class="ar">ح</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('x')" (keydown.enter)="insertBuckwalterChar('x')"><span class="en">x</span><span class="ar">خ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('d')" (keydown.enter)="insertBuckwalterChar('d')"><span class="en">d</span><span class="ar">د</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('*')" (keydown.enter)="insertBuckwalterChar('*')"><span class="en">*</span><span class="ar">ذ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('r')" (keydown.enter)="insertBuckwalterChar('r')"><span class="en">r</span><span class="ar">ر</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('z')" (keydown.enter)="insertBuckwalterChar('z')"><span class="en">z</span><span class="ar">ز</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('s')" (keydown.enter)="insertBuckwalterChar('s')"><span class="en">s</span><span class="ar">س</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('$')" (keydown.enter)="insertBuckwalterChar('$')"><span class="en">$</span><span class="ar">ش</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('S')" (keydown.enter)="insertBuckwalterChar('S')"><span class="en">S</span><span class="ar">ص</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('D')" (keydown.enter)="insertBuckwalterChar('D')"><span class="en">D</span><span class="ar">ض</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('T')" (keydown.enter)="insertBuckwalterChar('T')"><span class="en">T</span><span class="ar">ط</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('Z')" (keydown.enter)="insertBuckwalterChar('Z')"><span class="en">Z</span><span class="ar">ظ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('E')" (keydown.enter)="insertBuckwalterChar('E')"><span class="en">E</span><span class="ar">ع</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('g')" (keydown.enter)="insertBuckwalterChar('g')"><span class="en">g</span><span class="ar">غ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('f')" (keydown.enter)="insertBuckwalterChar('f')"><span class="en">f</span><span class="ar">ف</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('q')" (keydown.enter)="insertBuckwalterChar('q')"><span class="en">q</span><span class="ar">ق</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('k')" (keydown.enter)="insertBuckwalterChar('k')"><span class="en">k</span><span class="ar">ك</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('l')" (keydown.enter)="insertBuckwalterChar('l')"><span class="en">l</span><span class="ar">ل</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('m')" (keydown.enter)="insertBuckwalterChar('m')"><span class="en">m</span><span class="ar">م</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('n')" (keydown.enter)="insertBuckwalterChar('n')"><span class="en">n</span><span class="ar">ن</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('h')" (keydown.enter)="insertBuckwalterChar('h')"><span class="en">h</span><span class="ar">ه</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('w')" (keydown.enter)="insertBuckwalterChar('w')"><span class="en">w</span><span class="ar">و</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('y')" (keydown.enter)="insertBuckwalterChar('y')"><span class="en">y</span><span class="ar">ي</span></div>
                     </div>
                 </div>
                 <div class="buckwalter-section">
                     <h4>Special & Variations</h4>
                     <div class="buckwalter-keys">
-                        <div class="bw-key" (click)="insertBuckwalterChar('\'')"><span class="en">'</span><span class="ar">ء</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('|')"><span class="en">|</span><span class="ar">آ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('>')"><span class="en">&gt;</span><span class="ar">أ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('&')"><span class="en">&amp;</span><span class="ar">ؤ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('<')"><span class="en">&lt;</span><span class="ar">إ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('}')"><span class="en">{{ '}' }}</span><span class="ar">ئ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('p')"><span class="en">p</span><span class="ar">ة</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('Y')"><span class="en">Y</span><span class="ar">ى</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('_')"><span class="en">_</span><span class="ar">ـ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('`')"><span class="en">`</span><span class="ar">ٰ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('{')"><span class="en">{{ '{' }}</span><span class="ar">ٱ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('\'')" (keydown.enter)="insertBuckwalterChar('\'')"><span class="en">'</span><span class="ar">ء</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('|')" (keydown.enter)="insertBuckwalterChar('|')"><span class="en">|</span><span class="ar">آ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('>')" (keydown.enter)="insertBuckwalterChar('>')"><span class="en">&gt;</span><span class="ar">أ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('&')" (keydown.enter)="insertBuckwalterChar('&')"><span class="en">&amp;</span><span class="ar">ؤ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('<')" (keydown.enter)="insertBuckwalterChar('<')"><span class="en">&lt;</span><span class="ar">إ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('}')" (keydown.enter)="insertBuckwalterChar('}')"><span class="en">{{ '}' }}</span><span class="ar">ئ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('p')" (keydown.enter)="insertBuckwalterChar('p')"><span class="en">p</span><span class="ar">ة</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('Y')" (keydown.enter)="insertBuckwalterChar('Y')"><span class="en">Y</span><span class="ar">ى</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('_')" (keydown.enter)="insertBuckwalterChar('_')"><span class="en">_</span><span class="ar">ـ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('`')" (keydown.enter)="insertBuckwalterChar('`')"><span class="en">`</span><span class="ar">ٰ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('{')" (keydown.enter)="insertBuckwalterChar('{')"><span class="en">{{ '{' }}</span><span class="ar">ٱ</span></div>
                     </div>
                     <h4 style="margin-top: 16px;">Harakat (Diacritics)</h4>
                     <div class="buckwalter-keys">
-                        <div class="bw-key" (click)="insertBuckwalterChar('a')"><span class="en">a</span><span class="ar">َ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('i')"><span class="en">i</span><span class="ar">ِ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('u')"><span class="en">u</span><span class="ar">ُ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('F')"><span class="en">F</span><span class="ar">ً</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('K')"><span class="en">K</span><span class="ar">ٍ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('N')"><span class="en">N</span><span class="ar">ٌ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('~')"><span class="en">~</span><span class="ar">ّ</span></div>
-                        <div class="bw-key" (click)="insertBuckwalterChar('o')"><span class="en">o</span><span class="ar">ْ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('a')" (keydown.enter)="insertBuckwalterChar('a')"><span class="en">a</span><span class="ar">َ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('i')" (keydown.enter)="insertBuckwalterChar('i')"><span class="en">i</span><span class="ar">ِ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('u')" (keydown.enter)="insertBuckwalterChar('u')"><span class="en">u</span><span class="ar">ُ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('F')" (keydown.enter)="insertBuckwalterChar('F')"><span class="en">F</span><span class="ar">ً</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('K')" (keydown.enter)="insertBuckwalterChar('K')"><span class="en">K</span><span class="ar">ٍ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('N')" (keydown.enter)="insertBuckwalterChar('N')"><span class="en">N</span><span class="ar">ٌ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('~')" (keydown.enter)="insertBuckwalterChar('~')"><span class="en">~</span><span class="ar">ّ</span></div>
+                        <div class="bw-key" role="button" tabindex="0" (click)="insertBuckwalterChar('o')" (keydown.enter)="insertBuckwalterChar('o')"><span class="en">o</span><span class="ar">ْ</span></div>
                     </div>
                 </div>
             </div>
@@ -170,13 +170,13 @@
             <!-- ── Results Grid ─────────────────────────────── -->
             <div class="search-results-grid">
                 @for (w of selectedSearchResults(); track w.index; let i = $index) {
-                <div class="search-result-card" (click)="goToWordInMushaf(w)">
+                <div class="search-result-card" role="button" tabindex="0" (click)="goToWordInMushaf(w)" (keydown.enter)="goToWordInMushaf(w)">
                     <div class="result-card-top">
                         <span class="result-index">{{ i + 1 }}</span>
                         <span class="result-ref">{{ w.surah }}:{{ w.ayah }}</span>
                         <span class="result-surah">{{ getSurahName(w.surah) }}</span>
                     </div>
-                    <div class="result-card-word">{{ w.word }}</div>
+                    <div class="result-card-word" lang="ar" dir="rtl">{{ w.word }}</div>
                     <div class="result-card-translation">{{ w.translation }}</div>
                     <div class="result-card-meta">
                         <span class="result-pos">{{ w.POS }}</span>
@@ -205,7 +205,7 @@
                     </thead>
                     <tbody>
                         @for (w of selectedSearchResults(); track w.index; let i = $index) {
-                        <tr class="search-result-row" (click)="goToWordInMushaf(w)">
+                        <tr class="search-result-row" tabindex="0" (click)="goToWordInMushaf(w)" (keydown.enter)="goToWordInMushaf(w)">
                             <td>{{ i + 1 }}</td>
                             <td>{{ w.translation }}</td>
                             <td>{{ w.surah }}:{{ w.ayah }}</td>

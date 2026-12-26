@@ -1,5 +1,5 @@
-import { Injectable, signal, inject } from '@angular/core';
-import { Auth, GoogleAuthProvider, signInWithPopup, signOut, user, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signInAnonymously } from '@angular/fire/auth';
+import { Injectable, signal, inject, computed } from '@angular/core';
+import { Auth, GoogleAuthProvider, signInWithPopup, signOut, user, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from '@angular/fire/auth';
 
 @Injectable({
     providedIn: 'root'
@@ -9,24 +9,19 @@ export class AuthService {
     
     // Signal to track user state
     currentUser = signal<User | null>(null);
-    
-    // Signal to track activation state (kept for guest fallback and legacy)
-    isActivated = signal<boolean>(false);
+
+    /** True once a real Firebase user (Google or email) is signed in. */
+    isSignedIn = computed(() => this.currentUser() !== null);
 
     constructor() {
         // Subscribe to auth state changes
         user(this.auth).subscribe((u: User | null) => {
             this.currentUser.set(u);
-            if (u) {
-                this.isActivated.set(true);
-            }
         });
 
-        // Check if previously activated as guest
-        const storedAuth = localStorage.getItem('isActivated');
-        if (storedAuth === 'true' && !this.currentUser()) {
-            this.isActivated.set(true);
-        }
+        // Sign-in is optional, so the old client-side "activated" flag is no
+        // longer used. Remove it from browsers that still have it.
+        localStorage.removeItem('isActivated');
     }
 
     async signInWithGoogle() {
@@ -90,24 +85,7 @@ export class AuthService {
         }
     }
 
-    async signInAsGuest() {
-        try {
-            const result = await signInAnonymously(this.auth);
-            return result.user;
-        } catch (error) {
-            console.error('Error signing in anonymously', error);
-            throw error;
-        }
-    }
-
-    activate() {
-        this.isActivated.set(true);
-        localStorage.setItem('isActivated', 'true');
-    }
-
-    async deactivate() {
-        this.isActivated.set(false);
-        localStorage.removeItem('isActivated');
+    async signOut() {
         try {
             await signOut(this.auth);
         } catch (error) {
@@ -115,7 +93,4 @@ export class AuthService {
         }
     }
 
-    isAuthenticated(): boolean {
-        return this.isActivated() || this.currentUser() !== null;
-    }
 }

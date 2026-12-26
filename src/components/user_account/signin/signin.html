@@ -6,7 +6,7 @@
                 <h1>Darsul Quran</h1>
             </mat-card-title>
             <mat-card-subtitle>
-                <p *ngIf="viewMode === 'login'">Sign in to continue your journey</p>
+                <p *ngIf="viewMode === 'login'">Signing in is optional. You can start reading straight away.</p>
                 <p *ngIf="viewMode === 'signup'">Create a free account to continue</p>
                 <p *ngIf="viewMode === 'link'">Sign in without a password</p>
             </mat-card-subtitle>
@@ -58,8 +58,8 @@
                         <span class="spacer"></span>
                     </div>
                 </button>
-                <button mat-stroked-button color="primary" (click)="signInGuest()" type="button">
-                    Guest Access
+                <button mat-stroked-button color="primary" (click)="continueAsGuest()" type="button">
+                    Continue without signing in
                 </button>
             </div>
             

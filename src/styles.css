@@ -2,3 +2,12 @@
 
 @import "tailwindcss";
 @use '@angular/material' as mat;
+/* Visible keyboard focus for custom clickable elements */
+.bw-key:focus-visible,
+.search-result-card:focus-visible,
+.search-result-row:focus-visible,
+.ayah-number-circle:focus-visible,
+.color-circle:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}

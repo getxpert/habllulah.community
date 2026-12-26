@@ -28,15 +28,24 @@
           title="Analytics">
           <mat-icon>bar_chart</mat-icon><span class="nav-label">Analytics</span>
         </button>
-        <a class="nav-btn" href="https://salah.hablullah.app/" target="_blank" title="Salah Clock" style="text-decoration: none;">
+        <a class="nav-btn" href="https://salah.hablullah.app/" target="_blank" rel="noopener noreferrer" title="Salah Clock (opens in a new tab)" style="text-decoration: none;">
           <mat-icon>access_time</mat-icon><span class="nav-label">Salah Clock</span>
         </a>
+        @if (authService.isSignedIn()) {
+        <button class="nav-btn" (click)="authService.signOut()" title="Sign out" aria-label="Sign out">
+          <mat-icon>logout</mat-icon><span class="nav-label">Sign out</span>
+        </button>
+        } @else {
+        <a class="nav-btn" routerLink="/signin" title="Sign in (optional)" style="text-decoration: none;">
+          <mat-icon>login</mat-icon><span class="nav-label">Sign in</span>
+        </a>
+        }
         <span class="nav-spacer"></span>
         @if (logoVisibleInLeft()) {
-        <img src="../../assets/hablullah2.png" width="80px" alt="Logo">
+        <img src="../../assets/hablullah2.png" width="80px" alt="Hablullah">
         }
         @if (!isSmallPortrait()) {
-        <button class="nav-btn collapse-btn" (click)="toggleLeft()" [title]="leftCollapsed() ? 'Expand' : 'Collapse'">
+        <button class="nav-btn collapse-btn" (click)="toggleLeft()" [title]="leftCollapsed() ? 'Show left panel' : 'Hide left panel'" [attr.aria-label]="leftCollapsed() ? 'Show left panel' : 'Hide left panel'">
           <mat-icon>{{leftCollapseIcon()}}</mat-icon>
         </button>
         }
@@ -53,13 +62,13 @@
     @if (!isSmallPortrait()) {
     <div class="resizer" [class.portrait]="isPortrait()" (mousedown)="onResizerMouseDown($event)"
       (touchstart)="onResizerTouchStart($event)">
-      <button class="resizer-btn" (click)="collapseFirst();  $event.stopPropagation()">
+      <button class="resizer-btn" aria-label="Toggle panel" title="Toggle panel" (click)="collapseFirst();  $event.stopPropagation()">
         <mat-icon>{{firstIcon()}}</mat-icon>
       </button>
       <div class="resizer-grip">
         <span></span><span></span><span></span><span></span><span></span>
       </div>
-      <button class="resizer-btn" (click)="collapseSecond(); $event.stopPropagation()">
+      <button class="resizer-btn" aria-label="Toggle panel" title="Toggle panel" (click)="collapseSecond(); $event.stopPropagation()">
         <mat-icon>{{secondIcon()}}</mat-icon>
       </button>
     </div>
@@ -69,7 +78,7 @@
     <div class="panel" [style.flex]="rightPanelSize() + ' ' + rightPanelSize() + ' 0%'">
       <nav class="panel-nav">
         @if (!isSmallPortrait()) {
-        <button class="nav-btn collapse-btn" (click)="toggleRight()" [title]="rightCollapsed() ? 'Expand' : 'Collapse'">
+        <button class="nav-btn collapse-btn" (click)="toggleRight()" [title]="rightCollapsed() ? 'Show right panel' : 'Hide right panel'" [attr.aria-label]="rightCollapsed() ? 'Show right panel' : 'Hide right panel'">
           <mat-icon>{{rightCollapseIcon()}}</mat-icon>
         </button>
         <span class="nav-sep"></span>
@@ -92,7 +101,7 @@
         </button>
         <span class="nav-spacer"></span>
         @if (logoVisibleInRight()) {
-        <img src="../../assets/hablullah2.png" style="margin-right: 52px;" width="80px" alt="Logo">
+        <img src="../../assets/hablullah2.png" style="margin-right: 52px;" width="80px" alt="Hablullah">
 
         }
       </nav>

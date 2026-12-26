@@ -1,3 +1,4 @@
+import { commonTestProviders } from '../../../../testing/test-providers';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Bookmarks } from './bookmarks';
@@ -8,7 +9,8 @@ describe('Bookmarks', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Bookmarks]
+      imports: [Bookmarks],
+      providers: commonTestProviders,
     })
     .compileComponents();
 

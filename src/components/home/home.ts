@@ -6,7 +6,6 @@ import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, signal, computed
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 
-import { PixelItem } from '../../models/pixelitem';
 import { colourPalettes } from '../../Libs/colourPalettes';
 import { MatIconModule } from '@angular/material/icon';
 import { Grammar } from '../grammar/grammar';
@@ -18,12 +17,14 @@ import { Bookmarks } from '../sidebar/annotation/bookmarks/bookmarks';
 import { Search } from '../sidebar/search/search';
 import { Analytics } from "../analytics/analytics";
 import { Tajweed } from '../tajweed/tajweed';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-home',
   imports: [Mushaf, Bookmarks, Search,
     MatButtonModule, MatCardModule,
-    Analytics, MatIconModule, Grammar, MatProgressSpinnerModule, Tajweed],
+    Analytics, MatIconModule, Grammar, MatProgressSpinnerModule, Tajweed, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +34,8 @@ export class Home implements OnInit, OnDestroy {
   palettes: string[] = colourPalettes.colours;
 
   // ── Panel content selectors ────────────────────────────────
+  authService = inject(AuthService);
+
   leftPanel  = signal<string>('mushaf');
   rightPanel = signal<string>('search');
 
@@ -165,296 +168,7 @@ export class Home implements OnInit, OnDestroy {
   }
 
 
-  //cf: CrossFilter = new CrossFilter();
-  exampleQueries() {
-    // Get words grouped by ayah
-    const wordsByAyah = this.quranDB.crossFilter.getWordsByAyah();
-
-    // Get words for a specific ayah
-    const wordsInAyah1 = this.quranDB.crossFilter.getWordsByAyah('1');
-
-    // Get words grouped by lemma
-    const wordsByLemma = this.quranDB.crossFilter.getWordsByLemma();
-
-    // Get words grouped by POS
-    const wordsByPOS = this.quranDB.crossFilter.getWordsByPOS();
-
-    // Get words with their ayah information
-    const wordsWithAyah = this.quranDB.crossFilter.getWordsWithAyah();
-
-    // Get words with their surah information
-    const wordsWithSurah = this.quranDB.crossFilter.getWordsWithSurah();
-
-    // Custom grouping
-    const customGroup = this.quranDB.crossFilter.groupBy({
-      table: 'words',
-      groupByColumns: ['surah', 'POS'],
-      selectColumns: ['word', 'translation']
-    });
-    console.log(customGroup);
-    // Get muqattaat with surah info
-    const muqattaatWithSurah = this.quranDB.crossFilter.getMuqattaatWithSurah();
-  }
-
-  example1_FilterBySurahs() {
-    this.quranDB.crossFilter.clearFilters(); // Clear any existing filters
-
-    // Filter words by surah
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'surah', operator: 'in', value: ['1', '4', '5'] }
-      ]
-    });
-
-    const filteredWords = this.quranDB.crossFilter.getTable('words');
-    console.log(filteredWords);
-    // Get stats
-    console.log(this.quranDB.crossFilter.getStats());
-  }
-
-  // ============================================
-  // EXAMPLE 2: Filter by POS = 'N' (Noun)
-  // ============================================
-  example2_FilterByPOS() {
-    this.quranDB.crossFilter.clearFilters();
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'POS', operator: 'eq', value: 'N' }
-      ]
-    });
-    this.quranDB.crossFilter.filter({
-      table: 'surah',
-      conditions: [
-        { column: 'index', operator: 'eq', value: '1' }
-      ]
-    });
-    const nouns = this.quranDB.crossFilter.getTable('words');
-    const surahs = this.quranDB.crossFilter.getTable('surah');
-    console.log("nouns in surah 1", nouns);
-    console.log("surahs", surahs);
-    // Get first 5 nouns
-    /* nouns.slice(0, 5).map(w => ({
-      word: w.word,
-      translation: w.translation,
-      surah: w.surah
-    })) */
-  }
-
-  // ============================================
-  // EXAMPLE 3: Combined Filters - Surahs AND POS
-  // ============================================
-  example3_CombinedFilters() {
-    this.quranDB.crossFilter.clearFilters();
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'surah', operator: 'in', value: ['1', '4', '5'] },
-        { column: 'POS', operator: 'eq', value: 'N' }
-      ],
-      logic: 'AND' // Both conditions must be true
-    });
-
-    const filteredNouns = this.quranDB.crossFilter.getTable('words');
-  }
-
-  // ============================================
-  // EXAMPLE 4: Count by Lemma (with filters)
-  // ============================================
-  example4_CountByLemma() {
-    this.quranDB.crossFilter.clearFilters();
-
-    // Optional: Apply filters first
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'POS', operator: 'eq', value: 'N' }
-      ]
-    });
-
-    const lemmaCounts = this.quranDB.crossFilter.countBy('words', 'lemma');
-
-    // Sort by count descending
-    lemmaCounts.sort((a, b) => b.count - a.count);
-
-    return lemmaCounts;
-  }
-
-  // ============================================
-  // EXAMPLE 5: Advanced Aggregations
-  // ============================================
-  example5_AdvancedAggregations() {
-    this.quranDB.crossFilter.clearFilters();
-
-    // Filter for specific surahs
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'surah', operator: 'in', value: ['1', '2', '3'] }
-      ]
-    });
-
-    // Aggregate by surah and POS
-    const stats = this.quranDB.crossFilter.aggregate({
-      table: 'words',
-      groupBy: ['surah', 'POS'],
-      aggregations: [
-        { type: 'count', alias: 'word_count' },
-        { type: 'list', column: 'lemma', alias: 'lemmas' }
-      ]
-    });
-  }
-
-  // ============================================
-  // EXAMPLE 6: OR Logic Filters
-  // ============================================
-  example6_OrLogicFilters() {
-    this.quranDB.crossFilter.clearFilters();
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'POS', operator: 'eq', value: 'N' },
-        { column: 'POS', operator: 'eq', value: 'V' }
-      ],
-      logic: 'OR' // Either condition can be true
-    });
-
-    const nounsOrVerbs = this.quranDB.crossFilter.getTable('words');
-
-    // Count by POS
-    const posCounts = this.quranDB.crossFilter.countBy('words', 'POS');
-  }
-
-  // ============================================
-  // EXAMPLE 7: Complex Query - Filtered Join
-  // ============================================
-  example7_FilteredJoin() {
-    this.quranDB.crossFilter.clearFilters();
-
-    // Filter words by POS
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'POS', operator: 'eq', value: 'N' }
-      ]
-    });
-
-    // Filter surahs by revelation place
-    this.quranDB.crossFilter.filter({
-      table: 'surah',
-      conditions: [
-        { column: 'revelation_place', operator: 'eq', value: 'Makkah' }
-      ]
-    });
-
-    // Join filtered tables
-    const result = this.quranDB.crossFilter.getWordsWithSurah();
-  }
-
-  // ============================================
-  // EXAMPLE 8: Count Words by Lemma in Specific Surahs
-  // ============================================
-  example8_LemmaCountInSurahs() {
-    this.quranDB.crossFilter.clearFilters();
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'surah', operator: 'in', value: ['1', '4', '5'] }
-      ]
-    });
-
-    const lemmaStats = this.quranDB.crossFilter.aggregate({
-      table: 'words',
-      groupBy: ['lemma'],
-      aggregations: [
-        { type: 'count', alias: 'total_count' },
-        { type: 'list', column: 'surah', alias: 'appears_in_surahs' }
-      ]
-    });
-
-    // Sort by count
-    lemmaStats.sort((a, b) => b.total_count - a.total_count);
-  }
-
-  // ============================================
-  // EXAMPLE 9: Multiple Filters with Different Logic
-  // ============================================
-  example9_MixedLogic() {
-    this.quranDB.crossFilter.clearFilters();
-
-    // We want: (Surah in [1,2,3]) AND (POS = N OR POS = V)
-    // Note: Current implementation handles AND/OR per filter call
-    // For complex logic, apply filters in stages or use multiple getTable calls
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'surah', operator: 'in', value: ['1', '2', '3'] }
-      ],
-      logic: 'AND'
-    });
-
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'POS', operator: 'eq', value: 'N' },
-        { column: 'POS', operator: 'eq', value: 'V' }
-      ],
-      logic: 'OR'
-    });
-
-    const results = this.quranDB.crossFilter.getTable('words');
-
-    // Group by POS to see breakdown
-    const breakdown = this.quranDB.crossFilter.countBy('words', 'POS');
-  }
-
-  // ============================================
-  // EXAMPLE 10: String Operations
-  // ============================================
-  example10_StringFilters() {
-    this.quranDB.crossFilter.clearFilters();
-
-    // Find words that contain a specific pattern in translation
-    this.quranDB.crossFilter.filter({
-      table: 'words',
-      conditions: [
-        { column: 'translation', operator: 'contains', value: 'God' }
-      ]
-    });
-
-    const wordsAboutGod = this.quranDB.crossFilter.getTable('words');
-
-    // Count by lemma
-    const lemmaCount = this.quranDB.crossFilter.countBy('words', 'lemma');
-  }
-
-  // ============================================
-  // Run all examples
-  // ============================================
-  runAllExamples() {
-
-
-    this.example1_FilterBySurahs();
-    this.example2_FilterByPOS();
-    this.example3_CombinedFilters();
-    this.example4_CountByLemma();
-    this.example5_AdvancedAggregations();
-    this.example6_OrLogicFilters();
-    this.example7_FilteredJoin();
-    this.example8_LemmaCountInSurahs();
-    this.example9_MixedLogic();
-    this.example10_StringFilters();
-  }
-
-
   constructor(public quranDB: QuranDB) {
-    console.log('Home constructor');
 
     // Sync right panel selection to AppState so Mushaf knows when search is active
     const appState = inject(AppState);
@@ -462,15 +176,8 @@ export class Home implements OnInit, OnDestroy {
       appState.activeRightPanel.set(this.rightPanel());
     });
 
-    //this.artxt = this.quranDB.QDB.surah[0].name;
-    //this.quranDB.initDB();
-    //this.inputText = this.quranDB.QDB.ayah[0].text;
-    //this.processText();
-    //this.selectedAyah = this.quranDB.QDB.ayah.filter(x => x.surah == '1').map(x => x.text);
-    //this.rowData = this.quranDB.QDB.juz;
   }
   async ngOnInit() {
-    console.log("Home ngOnInit");
 
     // Set up orientation / small-screen media queries
     this._mqPortrait = window.matchMedia('(orientation: portrait)');
